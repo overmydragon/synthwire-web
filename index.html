@@ -68,7 +68,7 @@
   * { box-sizing: border-box; }
   html {
     background: var(--page);
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
   html, body { overflow-x: clip; }
   body {
@@ -544,6 +544,73 @@
   @media (max-width: 380px) {
     .site-header__inner { gap: 0.5rem; }
     .brand span { display: none; }
+  }
+
+  /* ---------- motion ---------- */
+  @keyframes site-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes glow-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-1.5%, 1%, 0) scale(1.04); }
+  }
+
+  body,
+  body * {
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  .btn,
+  .theme-toggle,
+  .nav a,
+  .text-link,
+  .footer__links a,
+  .brand {
+    transition:
+      background-color 0.24s ease,
+      color 0.24s ease,
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn:hover,
+  .theme-toggle:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active,
+  .theme-toggle:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  .hero__copy { animation: site-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .signal { animation: site-rise 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .stats .stat { animation: site-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .stats .stat:nth-child(2) { animation-delay: 0.05s; }
+  .stats .stat:nth-child(3) { animation-delay: 0.1s; }
+  .stats .stat:nth-child(4) { animation-delay: 0.15s; }
+  .feature { animation: site-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .feature:nth-child(2) { animation-delay: 0.07s; }
+  .feature:nth-child(3) { animation-delay: 0.14s; }
+  .about__head { animation: site-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .about__body { animation: site-rise 0.6s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .page-glow { animation: glow-drift 48s ease-in-out infinite alternate; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      transition-delay: 0s !important;
+    }
+    .page-glow { animation: none; }
   }
 </style>
 </head>
