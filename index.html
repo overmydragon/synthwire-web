@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,24 @@
 <title>Synthwire. Every newsletter, one clean signal.</title>
 <meta name="description" content="Synthwire is a free, family-friendly newsletter reader with more than 100 publications across 20 categories, complete editions with photos, a personal library and optional passkey sync.">
 <link rel="icon" type="image/png" href="brand/logo-spectral.png">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("synthwire.site-theme");
+      var theme =
+        stored === "light" || stored === "dark"
+          ? stored
+          : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#05070D" : "#F3F1EC");
+    } catch (error) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
 <style>
   @font-face {
     font-family: "Archivo";
@@ -26,12 +44,25 @@
     --muted: rgba(230, 237, 245, 0.64);
     --accent: #B6FF4A;
     --accent-ink: #05070D;
+    --accent-text: #B6FF4A;
     --sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
     --display: 4.25rem;
     --title: 1.5rem;
     --body: 1.0625rem;
     --micro: 0.75rem;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --page: #F3F1EC;
+    --surface: #FAF9F6;
+    --surface-2: #EDEBE6;
+    --text: #1F1E1C;
+    --muted: rgba(31, 30, 28, 0.64);
+    --accent: #B6FF4A;
+    --accent-ink: #05070D;
+    --accent-text: #4E6A00;
   }
 
   * { box-sizing: border-box; }
@@ -54,7 +85,7 @@
   }
   ::selection { background: var(--accent); color: var(--accent-ink); }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 3px;
   }
   img { display: block; }
@@ -91,7 +122,7 @@
   }
   .eyebrow {
     display: block;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: var(--micro);
     font-weight: 700;
     line-height: 1.4;
@@ -117,7 +148,7 @@
     line-height: 1.65;
     text-wrap: pretty;
   }
-  .period { color: var(--accent); }
+  .period { color: var(--accent-text); }
 
   /* ---------- header ---------- */
   .site-header {
@@ -128,7 +159,7 @@
   }
   .site-header__inner {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto auto auto;
     align-items: center;
     gap: 1.5rem;
     min-height: 4.5rem;
@@ -148,7 +179,7 @@
     height: 1.75rem;
     border-radius: 2px;
   }
-  .brand__dot { color: var(--accent); }
+  .brand__dot { color: var(--accent-text); }
   .nav {
     display: flex;
     align-items: center;
@@ -161,6 +192,34 @@
     text-decoration: none;
   }
   .nav a:hover { color: var(--text); }
+  .theme-control {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+  .theme-control .micro { margin: 0; }
+  .theme-toggle {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.7rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--micro);
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .theme-toggle:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .theme-toggle[aria-pressed="true"] {
+    background: var(--surface-2);
+    color: var(--accent-text);
+  }
   .header-action {
     display: flex;
     align-items: center;
@@ -210,7 +269,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: var(--body);
     font-weight: 700;
     line-height: 1.3;
@@ -284,7 +343,7 @@
     width: 0.5rem;
     height: 0.5rem;
     margin-top: 0.42rem;
-    background: var(--accent);
+    background: var(--accent-text);
   }
   .signal__source {
     color: var(--muted);
@@ -352,7 +411,7 @@
     border-radius: 2px;
   }
   .feature__index {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: var(--micro);
     font-weight: 700;
     line-height: 1.4;
@@ -444,7 +503,7 @@
     }
     .wrap { width: calc(100% - 2rem); }
     .site-header__inner {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto auto;
       gap: 1rem;
       min-height: 4rem;
     }
@@ -469,6 +528,11 @@
     .signal { padding: 1rem; }
     .footer__inner { flex-direction: column; }
   }
+
+  @media (max-width: 380px) {
+    .site-header__inner { gap: 0.5rem; }
+    .brand span { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -489,6 +553,11 @@
         <a href="#catalog">Catalog</a>
         <a href="#about">About</a>
       </nav>
+
+      <div class="theme-control">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">Dark</button>
+        <span class="micro">Theme</span>
+      </div>
 
       <div class="header-action">
         <a class="btn btn--primary" href="https://synthwire.opzay.com/">Open app</a>
@@ -659,5 +728,35 @@
     </div>
   </footer>
 </div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById("theme-toggle");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!button) return;
+
+    function sync() {
+      var dark = root.dataset.theme !== "light";
+      button.textContent = dark ? "Dark" : "Light";
+      button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      if (meta) meta.setAttribute("content", dark ? "#05070D" : "#F3F1EC");
+    }
+
+    button.addEventListener("click", function () {
+      var next = root.dataset.theme === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("synthwire.site-theme", next);
+      } catch (error) {
+        /* storage can be unavailable */
+      }
+      sync();
+    });
+
+    sync();
+  })();
+</script>
 </body>
 </html>
