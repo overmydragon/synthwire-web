@@ -29,7 +29,7 @@ included.
 - Type: Archivo only, Regular and Bold only, four sizes (display, title, body, micro). No Inter, mono or serif cuts.
 - Surfaces: flat panels with 2px corners. No pills, borders, dividers, shadows, glass or blur.
 - Themes: Light/Dark toggle in the header, System preference on first load, saved in `synthwire.site-theme`.
-- Motion: none. Hover and active states change instantly, and scroll behaviour is instant.
+- Motion: hero, signal and feature blocks rise in over 0.55–0.7s; hover and theme transitions run 0.24–0.35s; the glow drifts over 48s; anchors scroll smoothly. Reduced-motion disables it.
 - Micro text: every primary action, feature card, stat and about link carries a short supporting line.
 - Art: no code texture, grid, noise or decorative line art. The wordmark and the custom 24px feature icons are the only marks.
 - Icons: 2px strokes, square caps and joins, 2px outer radii, one tone and a 3x3 signal square. See `ICONS.md`.
