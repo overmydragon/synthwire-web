@@ -8,6 +8,7 @@ Android app and the web client.
 | `synthwire.json` | Catalog data: newsletters, categories, and recent issue text (main content, capped). Read by the app with cache-busting. |
 | `index.html` | Flat navy and lime landing page: Archivo display type, real catalog titles, Android APK download and links to the live web app. No paid tiers, no ads. |
 | `fonts/` | Self-hosted Archivo variable font (OFL 1.1), so typography does not depend on third-party font services. |
+| `icons/` + `ICONS.md` | Custom 24px feature icons and their construction rules. |
 
 Live site: <https://overmydragon.github.io/synthwire-web/>
 
@@ -24,9 +25,11 @@ included.
 
 ## Design notes
 
-- Palette: deep navy page, two navy surfaces, off-white text and one lime signal. Two colours and three shades, no cyan, violet, coral, amber or red.
+- Palette: deep navy dark theme and warm paper light theme, each with one lime signal. Two colours and three shades per theme, no cyan, violet, coral, amber or red.
 - Type: Archivo only, Regular and Bold only, four sizes (display, title, body, micro). No Inter, mono or serif cuts.
-- Surfaces: flat navy panels with 2px corners. No pills, borders, dividers, shadows, glass or blur.
+- Surfaces: flat panels with 2px corners. No pills, borders, dividers, shadows, glass or blur.
+- Themes: Light/Dark toggle in the header, System preference on first load, saved in `synthwire.site-theme`.
 - Motion: none. Hover and active states change instantly, and scroll behaviour is instant.
 - Micro text: every primary action, feature card, stat and about link carries a short supporting line.
-- Art: no code texture, grid, noise or decorative line art. The wordmark and simple functional icons are the only marks.
+- Art: no code texture, grid, noise or decorative line art. The wordmark and the custom 24px feature icons are the only marks.
+- Icons: 2px strokes, square caps and joins, 2px outer radii, one tone and a 3x3 signal square. See `ICONS.md`.
