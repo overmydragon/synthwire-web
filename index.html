@@ -45,12 +45,17 @@
     --accent: #B6FF4A;
     --accent-ink: #05070D;
     --accent-text: #B6FF4A;
+    --line: rgba(230, 237, 245, 0.14);
+    --art: #B6FF4A;
+    --art-opacity: 0.38;
+    --cross: #B6FF4A;
     --sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
-    --display: 4.25rem;
-    --title: 1.5rem;
+    --display: clamp(2.5rem, 7.2vw, 4.75rem);
+    --title: clamp(1.875rem, 3.4vw, 2.375rem);
     --body: 1.0625rem;
     --micro: 0.75rem;
+    --pad: 24px;
   }
 
   :root[data-theme="light"] {
@@ -63,6 +68,10 @@
     --accent: #B6FF4A;
     --accent-ink: #05070D;
     --accent-text: #4E6A00;
+    --line: rgba(31, 30, 28, 0.16);
+    --art: #4E6A00;
+    --art-opacity: 0.32;
+    --cross: #4E6A00;
   }
 
   * { box-sizing: border-box; }
@@ -109,46 +118,91 @@
   .skip:focus { top: 1rem; }
 
   .wrap {
-    width: min(1120px, calc(100% - 3rem));
+    width: 100%;
+    max-width: 72rem;
     margin-inline: auto;
+    padding-inline: var(--pad);
+    position: relative;
   }
 
-  .micro {
-    display: block;
-    margin-top: 0.4rem;
-    color: var(--muted);
-    font-size: var(--micro);
-    line-height: 1.45;
-  }
-  .eyebrow {
-    display: block;
-    color: var(--accent-text);
-    font-size: var(--micro);
-    font-weight: 700;
-    line-height: 1.4;
-  }
   .display {
     font-size: var(--display);
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.035em;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
     text-wrap: balance;
   }
   .title {
     font-size: var(--title);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   .lede {
-    max-width: 56ch;
+    max-width: 52ch;
     color: var(--muted);
     font-size: var(--body);
     line-height: 1.65;
     text-wrap: pretty;
   }
+  .micro {
+    display: block;
+    color: var(--muted);
+    font-size: var(--micro);
+    line-height: 1.5;
+  }
+  .label {
+    display: block;
+    color: var(--muted);
+    font-size: var(--micro);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .label--accent { color: var(--accent-text); }
   .period { color: var(--accent-text); }
+  .mark {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.5rem;
+    background: currentColor;
+    vertical-align: 0.1em;
+  }
+
+  /* ---------- frame ---------- */
+  @media (min-width: 768px) {
+    :root { --pad: 48px; }
+    .wrap { border-inline: 1px solid var(--line); }
+    .wrap::before,
+    .wrap::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      z-index: 6;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--cross), var(--cross)) center / 3px 3px no-repeat,
+        linear-gradient(var(--page), var(--page)) center / 9px 1px no-repeat,
+        linear-gradient(var(--page), var(--page)) center / 1px 9px no-repeat;
+    }
+    .wrap::before { left: -5px; }
+    .wrap::after { right: -5px; }
+    .site-header .wrap::before,
+    .site-header .wrap::after,
+    .footer .wrap::before,
+    .footer .wrap::after,
+    .band--surface .wrap::before,
+    .band--surface .wrap::after { display: none; }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .wrap { width: calc(100% - 32px); }
+  }
 
   /* ---------- header ---------- */
   .site-header {
@@ -156,13 +210,14 @@
     top: 0;
     z-index: 50;
     background: var(--page);
+    border-bottom: 1px solid var(--line);
   }
   .site-header__inner {
     display: grid;
     grid-template-columns: 1fr auto auto auto;
     align-items: center;
     gap: 1.5rem;
-    min-height: 4.5rem;
+    min-height: 3.75rem;
   }
   .brand {
     display: inline-flex;
@@ -183,7 +238,7 @@
   .nav {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
   .nav a {
     color: var(--muted);
@@ -194,11 +249,8 @@
   .nav a:hover { color: var(--text); }
   .theme-control {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.15rem;
+    align-items: center;
   }
-  .theme-control .micro { margin: 0; }
   .theme-toggle {
     min-height: 2.25rem;
     padding: 0.35rem 0.7rem;
@@ -209,7 +261,9 @@
     font: inherit;
     font-size: var(--micro);
     font-weight: 700;
+    letter-spacing: 0.04em;
     line-height: 1.2;
+    text-transform: uppercase;
     cursor: pointer;
   }
   .theme-toggle:hover {
@@ -220,15 +274,13 @@
     background: var(--surface-2);
     color: var(--accent-text);
   }
+  .theme-toggle[aria-pressed="true"]:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
   .header-action {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-  }
-  .header-action .micro {
-    margin: 0;
-    max-width: 8rem;
-    text-align: right;
   }
 
   /* ---------- buttons and links ---------- */
@@ -264,163 +316,157 @@
     padding: 0.35rem 0.7rem;
     font-size: var(--micro);
     font-weight: 700;
+    letter-spacing: 0.02em;
   }
-  .text-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: var(--accent-text);
-    font-size: var(--body);
-    font-weight: 700;
-    line-height: 1.3;
-    text-decoration: none;
-  }
-  .text-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .text-link--muted { color: var(--text); }
 
   /* ---------- hero ---------- */
-  .page-glow {
-    position: fixed;
-    inset: 0 0 auto;
-    height: 38rem;
-    z-index: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      55% 55% at 78% 0%,
-      rgba(182, 255, 74, 0.075),
-      transparent 70%
-    );
-  }
-  .shell { position: relative; z-index: 1; }
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
-    align-items: start;
-    gap: 4rem;
-    padding: clamp(3rem, 8vh, 6rem) 0 clamp(3rem, 7vh, 5rem);
-  }
-  .hero__copy { max-width: 44rem; }
-  .hero h1 { margin: 0.75rem 0 1.25rem; }
-  .hero .lede { max-width: 46ch; }
-  .actions {
+  .hero { background: var(--page); }
+  .hero__inner {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 6rem 10rem;
+    text-align: center;
+    position: relative;
+  }
+  .hero__copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero h1 {
+    max-width: 20ch;
+    margin-bottom: 1.5rem;
+  }
+  .hero .lede { max-width: 46ch; }
+  .hero .actions {
+    justify-content: center;
     margin-top: 2rem;
   }
-  .action { min-width: 14rem; }
-  .action .micro { margin-top: 0.45rem; }
-
-  .signal {
-    background: var(--surface);
-    padding: 1.25rem;
-    border-radius: 2px;
+  .hero__art {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12rem;
+    overflow: hidden;
+    color: var(--art);
+    opacity: var(--art-opacity);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 52%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 0%, #000 52%, transparent 100%);
   }
-  .signal__head {
+  .field {
+    display: block;
+    width: 104%;
+    height: 100%;
+    margin-left: -2%;
+    animation: field-drift 46s ease-in-out infinite alternate;
+  }
+
+  /* ---------- shelf ---------- */
+  .shelf__head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1.25rem;
+    padding: 1.5rem 0 1rem;
   }
-  .signal__head .micro { margin: 0; }
-  .signal__title {
-    color: var(--text);
-    font-size: var(--micro);
-    font-weight: 700;
-    line-height: 1.4;
-  }
-  .signal__list { display: grid; gap: 1rem; }
-  .signal__item {
+  .shelf__head .micro { margin: 0; }
+  .shelf__grid {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    margin-inline: calc(var(--pad) * -1);
   }
-  .signal__mark {
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-top: 0.42rem;
-    background: var(--accent-text);
+  .shelf__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 2rem var(--pad);
+    background: var(--page);
   }
-  .signal__source {
-    color: var(--muted);
-    font-size: var(--micro);
-    line-height: 1.4;
-  }
-  .signal__name {
-    margin-top: 0.1rem;
-    color: var(--text);
+  .shelf__name {
     font-size: var(--body);
     font-weight: 700;
     line-height: 1.3;
+    letter-spacing: -0.01em;
   }
-  .signal__desc {
-    margin-top: 0.15rem;
+  .shelf__desc {
+    max-width: 34ch;
     color: var(--muted);
     font-size: var(--micro);
-    line-height: 1.45;
-  }
-  .signal__foot {
-    margin-top: 1.25rem;
-    color: var(--muted);
-    font-size: var(--micro);
-    line-height: 1.45;
+    line-height: 1.55;
   }
 
-  /* ---------- stats band ---------- */
-  .band { background: var(--surface); }
+  /* ---------- stats ---------- */
+  .band--surface { background: var(--surface); }
   .stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem;
-    padding: 2rem 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    margin-inline: calc(var(--pad) * -1);
   }
-  .stat { display: grid; gap: 0.2rem; align-content: start; }
+  .stat {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    padding: 1.75rem var(--pad);
+    background: var(--surface);
+  }
   .stat strong {
     color: var(--text);
     font-size: var(--title);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
   .stat span {
     color: var(--muted);
     font-size: var(--micro);
-    line-height: 1.45;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   /* ---------- sections ---------- */
-  .section { padding: clamp(3rem, 7vh, 5rem) 0; }
+  main > .band { border-bottom: 1px solid var(--line); }
+  .section { padding-top: 6rem; }
   .section__head {
     display: grid;
-    gap: 0.5rem;
-    max-width: 42rem;
-    margin-bottom: 2rem;
+    gap: 1rem;
+    margin-bottom: 3rem;
   }
+  .section__head h2 { max-width: 22ch; }
+  .section__head .lede { max-width: 44ch; }
+
   .features {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    margin-inline: calc(var(--pad) * -1);
   }
   .feature {
-    background: var(--surface);
-    padding: 1.25rem;
-    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 2.5rem var(--pad);
+    background: var(--page);
   }
   .feature__top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-  }
-  .feature__index {
-    color: var(--accent-text);
-    font-size: var(--micro);
-    font-weight: 700;
-    line-height: 1.4;
   }
   .feature__icon {
     width: 24px;
@@ -428,153 +474,278 @@
     flex: none;
     color: var(--accent-text);
   }
-  .feature h3 { margin: 0.75rem 0 0.5rem; }
+  .feature h3 {
+    margin-top: 0.35rem;
+    font-size: var(--body);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
   .feature p {
+    max-width: 34ch;
     color: var(--muted);
     font-size: var(--body);
     line-height: 1.6;
   }
-  .feature .micro { margin-top: 1rem; }
+  .feature .micro { margin-top: auto; padding-top: 0.5rem; }
 
   /* ---------- about ---------- */
-  .about {
+  .about__grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 4rem;
-    padding: clamp(3rem, 7vh, 5rem) 0;
+    gap: 2.5rem;
+    padding-block: 6rem;
   }
-  .about__head { display: grid; align-content: start; gap: 0.5rem; }
+  .about__head {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+  .about__head h2 { max-width: 18ch; }
+  .about__body { max-width: 48ch; }
   .about__body p {
-    max-width: 48ch;
     color: var(--muted);
     font-size: var(--body);
     line-height: 1.65;
     text-wrap: pretty;
   }
   .about__body p + p { margin-top: 1rem; }
-  .links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 2rem;
-    margin-top: 1.75rem;
-  }
-  .link-group { min-width: 0; }
-  .link-group .micro { margin-top: 0.35rem; }
 
-  /* ---------- footer ---------- */
-  .footer {
+  .edition {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 34rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
     background: var(--surface);
-    padding: 2rem 0;
   }
-  .footer__inner {
+  .edition__head {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
+    gap: 1rem;
+  }
+  .edition__source {
+    color: var(--muted);
+    font-size: var(--micro);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .edition__quote {
+    margin: 0;
+    font-size: var(--body);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .edition__foot {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  .edition__title {
+    font-size: var(--body);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  /* ---------- closing ---------- */
+  .closing__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 6rem 10rem;
+    text-align: center;
+  }
+  .closing h2 {
+    max-width: 14ch;
+    margin-bottom: 1.25rem;
+  }
+  .closing .lede { max-width: 44ch; }
+  .closing .actions {
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .closing__copy { position: relative; z-index: 1; }
+  .closing__art {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12rem;
+    overflow: hidden;
+    color: var(--art);
+    opacity: var(--art-opacity);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 50%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 0%, #000 50%, transparent 100%);
+  }
+
+  /* ---------- actions ---------- */
+  .actions {
+    display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
   }
-  .footer__brand { max-width: 24rem; }
-  .footer__brand .brand { margin-bottom: 0.5rem; font-size: var(--body); }
+  .action { min-width: 0; text-align: left; }
+  .action .micro { margin-top: 0.45rem; }
+
+  @media (min-width: 760px) {
+    .action { text-align: center; }
+    .action .micro { text-align: center; }
+  }
+
+  /* ---------- footer ---------- */
+  .footer { background: var(--surface); }
+  .footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3rem;
+  }
+  .footer__brand { max-width: 26rem; }
+  .footer__brand .brand { margin-bottom: 0.6rem; }
   .footer__note {
     color: var(--muted);
     font-size: var(--micro);
-    line-height: 1.5;
+    line-height: 1.55;
   }
-  .footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-  }
-  .footer__links a {
+  .footer__legal {
+    margin-top: 1rem;
     color: var(--muted);
     font-size: var(--micro);
+    line-height: 1.4;
+  }
+  .footer__col .label { margin-bottom: 0.9rem; }
+  .footer__links { display: grid; gap: 0.15rem; }
+  .footer__links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    color: var(--muted);
+    font-size: var(--body);
     line-height: 1.4;
     text-decoration: none;
   }
   .footer__links a:hover { color: var(--text); }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 900px) {
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
+  @media (min-width: 640px) {
+    .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 640px) and (max-width: 899px) {
+    .shelf__grid,
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shelf__cell:last-child,
+    .feature:last-child { grid-column: 1 / -1; }
+    .feature:last-child .feature__top { max-width: 34ch; }
+    .edition { max-width: 48ch; }
+  }
+
+  @media (min-width: 900px) {
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .shelf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .about__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 0;
     }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .features { grid-template-columns: 1fr; }
-    .about {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
+    .about__head { padding-right: 4rem; }
+    .about__body {
+      padding-left: 4rem;
+      border-left: 1px solid var(--line);
+    }
+    .footer__grid {
+      grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
     }
   }
 
-  @media (max-width: 760px) {
-    :root {
-      --display: 2.5rem;
-      --title: 1.25rem;
-      --body: 1rem;
+  @media (min-width: 900px) and (max-width: 1151px) {
+    .feature h3 { min-height: 2.6em; }
+  }
+
+  @media (min-width: 1024px) {
+    .section__head {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      align-items: end;
+      gap: 3rem;
     }
-    .wrap { width: calc(100% - 2rem); }
+    .section__head .lede { padding-bottom: 0.2rem; }
+  }
+
+  @media (max-width: 759px) {
     .site-header__inner {
       grid-template-columns: 1fr auto auto;
       gap: 1rem;
-      min-height: 4rem;
+      min-height: 3.75rem;
     }
     .nav { display: none; }
-    .header-action {
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.15rem;
-    }
-    .header-action .micro {
-      max-width: none;
-      text-align: right;
-    }
-    .hero { padding-top: 2.5rem; }
+    .hero__inner { padding-block: 3.5rem 8rem; }
+    .hero__art { height: 9rem; }
+    .section { padding-top: 4rem; }
+    .section__head { margin-bottom: 2rem; }
+    .about__grid { padding-block: 4rem; }
+    .closing__inner { padding-block: 4.5rem 8rem; }
+    .closing__art { height: 9rem; }
     .actions {
       flex-direction: column;
       align-items: stretch;
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 22rem;
     }
     .action { width: 100%; min-width: 0; }
     .action .btn { width: 100%; }
-    .site-header .btn { width: auto; }
-    .signal { padding: 1rem; }
-    .footer__inner { flex-direction: column; }
+    .shelf__cell,
+    .feature,
+    .stat { padding-left: var(--pad); padding-right: var(--pad); }
+  }
+
+  @media (max-width: 619px) {
+    .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+    .links { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 380px) {
+    :root { --display: 2.25rem; }
     .site-header__inner { gap: 0.5rem; }
-    .brand span { display: none; }
+    .site-header .brand span { display: none; }
+  }
+
+  @media (max-width: 360px) {
+    .edition { padding: 1.25rem; }
   }
 
   /* ---------- motion ---------- */
   @keyframes site-rise {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
       transform: none;
     }
   }
-  @keyframes glow-drift {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(-1.5%, 1%, 0) scale(1.04); }
+  @keyframes field-drift {
+    from { transform: translate3d(-1.1%, 0, 0); }
+    to { transform: translate3d(1.1%, 0, 0); }
   }
 
-  body,
-  body * {
-    transition: background-color 0.35s ease, color 0.35s ease;
-  }
   .btn,
   .theme-toggle,
   .nav a,
-  .text-link,
   .footer__links a,
   .brand {
     transition:
-      background-color 0.24s ease,
-      color 0.24s ease,
+      background-color 0.22s ease,
+      color 0.22s ease,
       transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn:hover,
@@ -585,19 +756,29 @@
   .theme-toggle:active {
     transform: translateY(0) scale(0.99);
   }
+  html.theme-changing,
+  html.theme-changing *,
+  html.theme-changing *::before,
+  html.theme-changing *::after {
+    transition: none !important;
+  }
 
-  .hero__copy { animation: site-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .signal { animation: site-rise 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .stats .stat { animation: site-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .stats .stat:nth-child(2) { animation-delay: 0.05s; }
-  .stats .stat:nth-child(3) { animation-delay: 0.1s; }
-  .stats .stat:nth-child(4) { animation-delay: 0.15s; }
-  .feature { animation: site-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .feature:nth-child(2) { animation-delay: 0.07s; }
-  .feature:nth-child(3) { animation-delay: 0.14s; }
-  .about__head { animation: site-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .about__body { animation: site-rise 0.6s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .page-glow { animation: glow-drift 48s ease-in-out infinite alternate; }
+  .hero__copy { animation: site-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .shelf__cell,
+  .stat,
+  .feature {
+    animation: site-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .shelf__cell:nth-child(2),
+  .stat:nth-child(2),
+  .feature:nth-child(2) { animation-delay: 0.05s; }
+  .shelf__cell:nth-child(3),
+  .stat:nth-child(3),
+  .feature:nth-child(3) { animation-delay: 0.1s; }
+  .stat:nth-child(4) { animation-delay: 0.15s; }
+  .about__head { animation: site-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .about__body { animation: site-rise 0.55s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .closing__copy { animation: site-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -610,14 +791,14 @@
       transition-duration: 0.001ms !important;
       transition-delay: 0s !important;
     }
-    .page-glow { animation: none; }
+    .field { animation: none; }
   }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="signal-field" viewBox="0 0 1200 320"><g fill="none" stroke="var(--art)" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 8.0L30 8.5L60 8.8L90 8.9L120 8.9L150 8.7L180 8.6L210 8.6L240 8.6L270 8.5L300 8.1L330 7.4L360 6.6L390 5.8L420 5.3L450 5.5L480 6.1L510 6.8L540 7.4L570 7.8L600 8.4L630 9.9L660 12.4L690 15.5L720 17.6L750 17.6L780 15.0L810 11.0L840 7.2L870 4.8L900 4.1L930 4.0L960 3.8L990 3.0L1020 2.4L1050 2.5L1080 3.9L1110 6.0L1140 8.1L1170 9.5L1200 10.1"/><path d="M0 20.2L30 21.0L60 21.2L90 21.2L120 21.0L150 20.7L180 20.6L210 20.5L240 20.4L270 20.2L300 19.8L330 19.1L360 18.3L390 17.8L420 17.7L450 18.2L480 19.2L510 20.3L540 21.1L570 21.6L600 22.3L630 23.7L660 26.0L690 28.2L720 29.1L750 27.6L780 24.0L810 19.4L840 15.8L870 14.1L900 14.1L930 14.8L960 15.2L990 15.2L1020 15.2L1050 16.0L1080 17.7L1110 19.9L1140 21.8L1170 22.8L1200 22.9"/><path d="M0 32.3L30 33.4L60 33.5L90 33.3L120 32.9L150 32.6L180 32.4L210 32.3L240 32.2L270 31.9L300 31.5L330 30.9L360 30.3L390 30.1L420 30.4L450 31.3L480 32.6L510 33.8L540 34.6L570 35.1L600 35.6L630 36.8L660 38.4L690 39.6L720 39.3L750 36.7L780 32.3L810 27.8L840 24.8L870 24.1L900 25.2L930 26.8L960 27.9L990 28.4L1020 28.9L1050 30.0L1080 31.8L1110 33.8L1140 35.3L1170 35.7L1200 35.3"/><path d="M0 44.5L30 45.6L60 45.5L90 45.2L120 44.8L150 44.4L180 44.2L210 44.1L240 44.0L270 43.8L300 43.4L330 43.0L360 42.6L390 42.7L420 43.4L450 44.6L480 46.1L510 47.2L540 47.9L570 48.0L600 48.2L630 48.8L660 49.7L690 50.0L720 48.6L750 45.2L780 40.6L810 36.7L840 34.8L870 35.4L900 37.6L930 40.0L960 41.5L990 42.3L1020 43.0L1050 44.2L1080 45.9L1110 47.4L1140 48.3L1170 48.1L1200 47.2"/><path d="M0 56.6L30 57.7L60 57.5L90 57.0L120 56.5L150 56.2L180 56.0L210 56.0L240 55.9L270 55.8L300 55.5L330 55.3L360 55.2L390 55.6L420 56.6L450 58.0L480 59.4L510 60.3L540 60.5L570 60.2L600 59.9L630 60.0L660 60.1L690 59.6L720 57.5L750 53.7L780 49.6L810 46.6L840 46.2L870 48.2L900 51.4L930 54.2L960 55.9L990 56.7L1020 57.3L1050 58.3L1080 59.5L1110 60.5L1140 60.7L1170 60.0L1200 58.8"/><path d="M0 68.8L30 69.7L60 69.3L90 68.8L120 68.3L150 68.0L180 67.9L210 68.0L240 68.0L270 68.0L300 67.9L330 67.8L360 68.0L390 68.6L420 69.7L450 71.1L480 72.3L510 72.8L540 72.5L570 71.7L600 70.8L630 70.4L660 70.0L690 68.9L720 66.5L750 63.0L780 59.6L810 58.0L840 59.0L870 62.3L900 66.2L930 69.2L960 70.7L990 71.1L1020 71.3L1050 71.8L1080 72.6L1110 73.0L1140 72.6L1170 71.5L1200 70.0"/><path d="M0 81.0L30 81.5L60 81.0L90 80.5L120 80.1L150 79.9L180 80.0L210 80.1L240 80.3L270 80.4L300 80.4L330 80.5L360 80.8L390 81.6L420 82.7L450 84.0L480 84.8L510 84.7L540 83.8L570 82.4L600 81.2L630 80.4L660 79.8L690 78.5L720 76.2L750 73.3L780 71.0L810 70.9L840 73.4L870 77.5L900 81.7L930 84.4L960 85.3L990 85.1L1020 84.7L1050 84.7L1080 84.9L1110 84.7L1140 83.9L1170 82.5L1200 81.0"/><path d="M0 93.1L30 93.2L60 92.8L90 92.3L120 92.0L150 92.0L180 92.2L210 92.5L240 92.7L270 92.9L300 93.0L330 93.2L360 93.6L390 94.4L420 95.5L450 96.4L480 96.7L510 96.0L540 94.5L570 92.8L600 91.3L630 90.5L660 89.9L690 88.9L720 87.0L750 84.9L780 83.9L810 85.2L840 88.8L870 93.4L900 97.4L930 99.3L960 99.3L990 98.2L1020 97.2L1050 96.7L1080 96.4L1110 95.9L1140 94.9L1170 93.4L1200 92.1"/><path d="M0 105.3L30 105.0L60 104.6L90 104.2L120 104.1L150 104.2L180 104.6L210 105.0L240 105.3L270 105.5L300 105.6L330 105.8L360 106.3L390 107.0L420 107.8L450 108.3L480 108.1L510 106.9L540 104.9L570 103.0L600 101.6L630 101.0L660 100.8L690 100.2L720 99.0L750 97.9L780 98.2L810 100.6L840 104.8L870 109.4L900 112.6L930 113.4L960 112.3L990 110.4L1020 108.8L1050 107.9L1080 107.4L1110 106.7L1140 105.6L1170 104.3L1200 103.3"/><path d="M0 117.4L30 116.8L60 116.5L90 116.3L120 116.3L150 116.6L180 117.1L210 117.5L240 117.9L270 118.0L300 118.1L330 118.3L360 118.7L390 119.2L420 119.8L450 119.8L480 119.1L510 117.4L540 115.3L570 113.4L600 112.4L630 112.3L660 112.7L690 112.7L720 112.3L750 112.1L780 113.3L810 116.5L840 120.8L870 124.8L900 126.8L930 126.3L960 124.1L990 121.4L1020 119.5L1050 118.5L1080 118.0L1110 117.4L1140 116.5L1170 115.5L1200 114.8"/><path d="M0 129.6L30 128.8L60 128.6L90 128.5L120 128.7L150 129.1L180 129.7L210 130.1L240 130.4L270 130.5L300 130.5L330 130.6L360 130.8L390 131.2L420 131.4L450 131.0L480 129.9L510 128.0L540 125.9L570 124.4L600 124.0L630 124.6L660 125.6L690 126.3L720 126.5L750 127.1L780 128.9L810 132.2L840 136.2L870 139.1L900 139.8L930 137.9L960 134.7L990 131.6L1020 129.7L1050 128.9L1080 128.6L1110 128.2L1140 127.6L1170 127.0L1200 126.8"/><path d="M0 141.8L30 140.9L60 140.8L90 140.9L120 141.2L150 141.7L180 142.3L210 142.7L240 142.9L270 142.8L300 142.7L330 142.7L360 142.7L390 142.9L420 142.7L450 142.1L480 140.7L510 138.7L540 136.9L570 136.0L600 136.4L630 137.9L660 139.5L690 140.7L720 141.4L750 142.3L780 144.2L810 147.3L840 150.4L870 152.1L900 151.2L930 148.2L960 144.4L990 141.2L1020 139.6L1050 139.2L1080 139.4L1110 139.4L1140 139.2L1170 139.0L1200 139.2"/><path d="M0 153.9L30 153.2L60 153.2L90 153.4L120 153.8L150 154.3L180 154.8L210 155.1L240 155.1L270 155.0L300 154.7L330 154.5L360 154.4L390 154.4L420 154.0L450 153.2L480 151.7L510 150.0L540 148.7L570 148.6L600 149.8L630 152.0L660 154.1L690 155.5L720 156.2L750 157.1L780 158.8L810 161.3L840 163.3L870 163.5L900 161.4L930 157.5L960 153.5L990 150.7L1020 149.7L1050 150.0L1080 150.7L1110 151.2L1140 151.3L1170 151.5L1200 151.9"/><path d="M0 166.1L30 165.6L60 165.7L90 166.0L120 166.4L150 166.9L180 167.2L210 167.4L240 167.2L270 166.9L300 166.5L330 166.2L360 166.0L390 165.9L420 165.4L450 164.5L480 163.1L510 161.8L540 161.2L570 161.9L600 163.9L630 166.6L660 168.9L690 170.1L720 170.6L750 171.1L780 172.2L810 173.8L840 174.7L870 173.6L900 170.5L930 166.2L960 162.5L990 160.5L1020 160.4L1050 161.5L1080 162.8L1110 163.6L1140 164.0L1170 164.4L1200 165.0"/><path d="M0 178.2L30 178.1L60 178.2L90 178.5L120 178.9L150 179.3L180 179.5L210 179.4L240 179.1L270 178.6L300 178.2L330 177.8L360 177.6L390 177.4L420 177.0L450 176.1L480 175.1L510 174.3L540 174.4L570 175.9L600 178.5L630 181.3L660 183.4L690 184.2L720 184.1L750 183.9L780 184.3L810 184.9L840 184.7L870 182.8L900 179.1L930 174.9L960 171.9L990 170.9L1020 171.9L1050 173.8L1080 175.5L1110 176.6L1140 177.1L1170 177.5L1200 178.1"/><path d="M0 190.4L30 190.6L60 190.7L90 191.0L120 191.3L150 191.5L180 191.6L210 191.3L240 190.9L270 190.3L300 189.8L330 189.5L360 189.3L390 189.2L420 188.8L450 188.2L480 187.5L510 187.3L540 188.1L570 190.2L600 193.1L630 195.8L660 197.3L690 197.3L720 196.3L750 195.4L780 195.1L810 194.9L840 193.9L870 191.4L900 187.7L930 184.1L960 182.2L990 182.4L1020 184.4L1050 186.9L1080 188.9L1110 190.0L1140 190.4L1170 190.7L1200 191.1"/><path d="M0 202.6L30 203.0L60 203.1L90 203.3L120 203.5L150 203.6L180 203.5L210 203.1L240 202.5L270 202.0L300 201.5L330 201.3L360 201.2L390 201.2L420 201.1L450 200.7L480 200.4L510 200.7L540 202.1L570 204.5L600 207.3L630 209.5L660 210.2L690 209.2L720 207.3L750 205.7L780 204.8L810 204.2L840 202.8L870 200.2L900 196.9L930 194.3L960 193.6L990 195.1L1020 197.9L1050 200.8L1080 202.7L1110 203.6L1140 203.7L1170 203.8L1200 204.0"/><path d="M0 214.7L30 215.3L60 215.4L90 215.5L120 215.6L150 215.5L180 215.3L210 214.8L240 214.2L270 213.7L300 213.3L330 213.3L360 213.4L390 213.6L420 213.6L450 213.5L480 213.6L510 214.3L540 216.0L570 218.5L600 220.9L630 222.3L660 221.9L690 219.8L720 217.2L750 215.2L780 214.0L810 213.3L840 212.0L870 209.7L900 207.2L930 205.8L960 206.3L990 208.9L1020 212.2L1050 215.1L1080 216.7L1110 217.1L1140 216.9L1170 216.5L1200 216.5"/><path d="M0 226.9L30 227.5L60 227.5L90 227.5L120 227.5L150 227.4L180 227.0L210 226.5L240 225.9L270 225.5L300 225.3L330 225.5L360 225.8L390 226.2L420 226.4L450 226.6L480 226.9L510 227.9L540 229.6L570 231.8L600 233.6L630 234.0L660 232.5L690 229.5L720 226.4L750 224.3L780 223.3L810 222.8L840 221.9L870 220.3L900 218.8L930 218.6L960 220.3L990 223.5L1020 227.0L1050 229.5L1080 230.5L1110 230.3L1140 229.5L1170 228.9L1200 228.6"/><path d="M0 239.0L30 239.6L60 239.5L90 239.4L120 239.3L150 239.1L180 238.8L210 238.3L240 237.8L270 237.5L300 237.6L330 238.0L360 238.5L390 239.0L420 239.4L450 239.7L480 240.1L510 241.1L540 242.7L570 244.4L600 245.3L630 244.6L660 242.1L690 238.6L720 235.4L750 233.5L780 233.1L810 233.3L840 233.1L870 232.3L900 231.8L930 232.6L960 235.0L990 238.5L1020 241.8L1050 243.7L1080 243.9L1110 242.9L1140 241.7L1170 240.8L1200 240.3"/><path d="M0 251.2L30 251.5L60 251.3L90 251.2L120 251.1L150 250.9L180 250.6L210 250.2L240 249.9L270 249.8L300 250.1L330 250.6L360 251.3L390 251.9L420 252.3L450 252.6L480 253.0L510 253.9L540 255.1L570 256.2L600 256.2L630 254.5L660 251.3L690 247.5L720 244.7L750 243.6L780 244.1L810 245.1L840 245.6L870 245.6L900 245.9L930 247.4L960 250.3L990 253.6L1020 256.2L1050 257.2L1080 256.5L1110 254.9L1140 253.3L1170 252.3L1200 251.7"/><path d="M0 263.4L30 263.3L60 263.2L90 263.1L120 263.0L150 262.8L180 262.5L210 262.2L240 262.1L270 262.2L300 262.7L330 263.4L360 264.2L390 264.7L420 265.1L450 265.2L480 265.5L510 266.0L540 266.8L570 267.2L600 266.4L630 264.0L660 260.4L690 256.9L720 254.8L750 254.8L780 256.3L810 258.2L840 259.4L870 260.0L900 260.8L930 262.6L960 265.4L990 268.2L1020 269.9L1050 269.9L1080 268.4L1110 266.3L1140 264.5L1170 263.4L1200 263.0"/><path d="M0 275.5L30 275.1L60 275.0L90 275.0L120 274.9L150 274.8L180 274.6L210 274.5L240 274.5L270 274.8L300 275.5L330 276.2L360 276.9L390 277.4L420 277.5L450 277.4L480 277.4L510 277.7L540 277.9L570 277.7L600 276.3L630 273.5L660 269.9L690 267.1L720 266.1L750 267.4L780 270.0L810 272.6L840 274.2L870 275.0L900 276.0L930 277.7L960 280.0L990 282.0L1020 282.7L1050 281.7L1080 279.4L1110 277.1L1140 275.3L1170 274.5L1200 274.3"/><path d="M0 287.7L30 287.0L60 286.9L90 287.0L120 287.0L150 287.0L180 286.9L210 286.9L240 287.1L270 287.5L300 288.2L330 289.0L360 289.5L390 289.8L420 289.6L450 289.3L480 289.0L510 288.8L540 288.7L570 288.0L600 286.2L630 283.4L660 280.3L690 278.5L720 278.8L750 281.3L780 284.8L810 287.8L840 289.4L870 290.1L900 290.8L930 292.0L960 293.7L990 294.7L1020 294.4L1050 292.6L1080 289.9L1110 287.5L1140 286.0L1170 285.6L1200 285.8"/><path d="M0 299.8L30 298.9L60 298.9L90 299.1L120 299.3L150 299.3L180 299.3L210 299.4L240 299.7L270 300.2L300 300.9L330 301.5L360 301.9L390 301.8L420 301.4L450 300.7L480 300.1L510 299.8L540 299.4L570 298.4L600 296.6L630 294.0L660 291.8L690 291.2L720 292.9L750 296.4L780 300.4L810 303.3L840 304.6L870 304.7L900 304.8L930 305.4L960 306.2L990 306.3L1020 305.2L1050 302.8L1080 300.0L1110 297.9L1140 296.9L1170 297.0L1200 297.6"/><path d="M0 312.0L30 310.9L60 311.1L90 311.4L120 311.6L150 311.8L180 311.8L210 312.0L240 312.3L270 312.8L300 313.4L330 313.8L360 313.9L390 313.6L420 312.8L450 311.9L480 311.2L510 310.7L540 310.2L570 309.3L600 307.7L630 305.7L660 304.5L690 305.1L720 307.9L750 312.2L780 316.2L810 318.6L840 319.0L870 318.3L900 317.6L930 317.5L960 317.5L990 317.0L1020 315.2L1050 312.6L1080 310.1L1110 308.5L1140 308.2L1170 308.8L1200 309.9"/></g></symbol></svg>
 
-<div class="page-glow" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
 <div class="shell">
   <header class="site-header">
@@ -634,199 +815,238 @@
       </nav>
 
       <div class="theme-control">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">Dark</button>
-        <span class="micro">Theme</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark. Switch to light theme" aria-pressed="true">Dark</button>
       </div>
 
       <div class="header-action">
-        <a class="btn btn--primary" href="https://synthwire.opzay.com/">Open app</a>
-        <span class="micro">Free web reader</span>
+        <a class="btn btn--primary btn--small" href="https://synthwire.opzay.com/">Open app</a>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="wrap hero" id="reader" aria-labelledby="hero-title">
-      <div class="hero__copy" id="top">
-        <span class="eyebrow">A free newsletter reader</span>
-        <h1 id="hero-title" class="display">
-          Every newsletter. One clean signal<span class="period">.</span>
-        </h1>
-        <p class="lede">
-          Synthwire gathers more than 100 publications across 20 categories into one quiet place.
-          Read complete editions, keep the parts worth keeping, and skip the ads.
-        </p>
+    <section class="band hero" id="reader" aria-labelledby="hero-title">
+      <div class="wrap hero__inner" id="top">
+        <div class="hero__copy">
+          <h1 id="hero-title" class="display">
+            Every newsletter. One clean signal<span class="period">.</span>
+          </h1>
+          <p class="lede">
+            Synthwire gathers more than 100 publications across 20 categories into one quiet place.
+            Read complete editions, keep the parts worth keeping, and skip the ads.
+          </p>
 
-        <div class="actions">
-          <div class="action">
-            <a class="btn btn--primary" href="https://synthwire.opzay.com/">Open Synthwire</a>
-            <span class="micro">Free in the browser. No account needed.</span>
-          </div>
-          <div class="action">
-            <a class="btn" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Download APK</a>
-            <span class="micro">Android 8 or newer. 14.9 MiB.</span>
+          <div class="actions">
+            <div class="action">
+              <a class="btn btn--primary" href="https://synthwire.opzay.com/">Open Synthwire</a>
+              <span class="micro">Free in the browser. No account needed.</span>
+            </div>
+            <div class="action">
+              <a class="btn" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Download APK</a>
+              <span class="micro">Android 8 or newer. 14.9 MiB.</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <aside class="signal" aria-labelledby="signal-title">
-        <div class="signal__head">
-          <span class="signal__title" id="signal-title">The reading shelf</span>
+        <div class="hero__art" aria-hidden="true">
+          <svg class="field" viewBox="0 0 1200 320" preserveAspectRatio="none" role="presentation">
+            <use href="#signal-field"></use>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="band shelf" aria-labelledby="shelf-title">
+      <div class="wrap">
+        <div class="shelf__head">
+          <span class="label label--accent" id="shelf-title"><span class="mark"></span>The reading shelf</span>
           <span class="micro">100+ publications</span>
         </div>
 
-        <div class="signal__list">
-          <div class="signal__item">
-            <span class="signal__mark" aria-hidden="true"></span>
-            <div>
-              <div class="signal__source">Books</div>
-              <div class="signal__name">The Marginalian</div>
-              <div class="signal__desc">Essays on art, science, philosophy and the search for meaning.</div>
-            </div>
-          </div>
-          <div class="signal__item">
-            <span class="signal__mark" aria-hidden="true"></span>
-            <div>
-              <div class="signal__source">Design</div>
-              <div class="signal__name">Dense Discovery</div>
-              <div class="signal__desc">A weekly design and technology digest built around one theme.</div>
-            </div>
-          </div>
-          <div class="signal__item">
-            <span class="signal__mark" aria-hidden="true"></span>
-            <div>
-              <div class="signal__source">Science</div>
-              <div class="signal__name">Quanta Magazine</div>
-              <div class="signal__desc">Mathematics, physics and biology explained with clarity.</div>
-            </div>
-          </div>
-        </div>
-
-        <p class="signal__foot">A few of the publications in the catalog. Full editions include photos and links.</p>
-      </aside>
-    </section>
-
-    <section class="band" aria-label="Synthwire at a glance">
-      <div class="wrap stats">
-        <div class="stat">
-          <strong>100+</strong>
-          <span>Newsletters in the catalog</span>
-        </div>
-        <div class="stat">
-          <strong>20</strong>
-          <span>Categories, from tech to books</span>
-        </div>
-        <div class="stat">
-          <strong>0</strong>
-          <span>Ads, paywalls or trackers</span>
-        </div>
-        <div class="stat">
-          <strong>1</strong>
-          <span>Quiet place to read them</span>
+        <div class="shelf__grid">
+          <article class="shelf__cell">
+            <span class="label"><span class="mark"></span>Books</span>
+            <p class="shelf__name">The Marginalian</p>
+            <p class="shelf__desc">Essays on art, science, philosophy and the search for meaning.</p>
+          </article>
+          <article class="shelf__cell">
+            <span class="label"><span class="mark"></span>Design</span>
+            <p class="shelf__name">Dense Discovery</p>
+            <p class="shelf__desc">A weekly design and technology digest built around one theme.</p>
+          </article>
+          <article class="shelf__cell">
+            <span class="label"><span class="mark"></span>Science</span>
+            <p class="shelf__name">Quanta Magazine</p>
+            <p class="shelf__desc">Mathematics, physics and biology explained with clarity.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="wrap section" id="catalog" aria-labelledby="features-title">
-      <div class="section__head">
-        <span class="eyebrow">Inside Synthwire</span>
-        <h2 id="features-title" class="title">A catalog built for reading.</h2>
-        <p class="lede">Complete editions, a personal library, and no ads. The parts that matter, done properly.</p>
-      </div>
-
-      <div class="features">
-        <article class="feature">
-          <div class="feature__top">
-            <span class="feature__index">01 / Editions</span>
-            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
-              <rect x="3" y="3" width="13" height="18" rx="2"></rect>
-              <rect x="6" y="6" width="7" height="5" rx="1"></rect>
-              <path d="M6 14.5h7"></path>
-              <path d="M6 17.5h4"></path>
-              <rect x="19" y="2" width="3" height="3" fill="currentColor" stroke="none"></rect>
-            </svg>
+    <section class="band band--surface" aria-label="Synthwire at a glance">
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat">
+            <strong>100+</strong>
+            <span>Newsletters in the catalog</span>
           </div>
-          <h3 class="title">The whole issue, not a summary.</h3>
-          <p>Read complete editions with their photos and links, not a stripped-down text dump. The newsletter arrives the way the writer published it.</p>
-          <span class="micro">Works in the web reader and the Android app.</span>
-        </article>
-
-        <article class="feature">
-          <div class="feature__top">
-            <span class="feature__index">02 / Library</span>
-            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
-              <path d="M6.5 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16l-5-4-5 4V5Z"></path>
-              <rect x="19" y="2" width="3" height="3" fill="currentColor" stroke="none"></rect>
-            </svg>
+          <div class="stat">
+            <strong>20</strong>
+            <span>Categories, from tech to books</span>
           </div>
-          <h3 class="title">Keep the parts worth keeping.</h3>
-          <p>Bookmark an issue, snapshot a page, or highlight a passage. Your library stays with you through optional passkey sync.</p>
-          <span class="micro">No email required. Sync only if you choose it.</span>
-        </article>
-
-        <article class="feature">
-          <div class="feature__top">
-            <span class="feature__index">03 / Access</span>
-            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
-              <circle cx="8" cy="12" r="4"></circle>
-              <path d="M12 12h8"></path>
-              <path d="M16 12v4"></path>
-              <path d="M19 12v3"></path>
-              <rect x="19" y="2" width="3" height="3" fill="currentColor" stroke="none"></rect>
-            </svg>
+          <div class="stat">
+            <strong>0</strong>
+            <span>Ads, paywalls or trackers</span>
           </div>
-          <h3 class="title">Free, family-friendly, no ads.</h3>
-          <p>More than 100 newsletters across 20 categories, with no ads and no paywall. A reading space you can share with the whole family.</p>
-          <span class="micro">Open in any modern browser. No install needed.</span>
-        </article>
+          <div class="stat">
+            <strong>1</strong>
+            <span>Quiet place to read them</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="wrap about" id="about" aria-labelledby="about-title">
-      <div class="about__head">
-        <span class="eyebrow">About Synthwire</span>
-        <h2 id="about-title" class="title">One quiet place for the whole family.</h2>
+    <section class="band section" id="catalog" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="features-title" class="title">A catalog built for reading.</h2>
+          <p class="lede">Complete editions, a personal library, and no ads. The parts that matter, done properly.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <div class="feature__top">
+              <span class="label label--accent">01 / Editions</span>
+              <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="13" height="18" rx="2"></rect>
+                <rect x="6" y="6" width="7" height="5" rx="1"></rect>
+                <path d="M6 14.5h7"></path>
+                <path d="M6 17.5h4"></path>
+                <rect x="19" y="2" width="3" height="3" fill="currentColor" stroke="none"></rect>
+              </svg>
+            </div>
+            <h3>The whole issue, not a summary.</h3>
+            <p>Read complete editions with their photos and links, not a stripped-down text dump. The newsletter arrives the way the writer published it.</p>
+            <span class="micro">Works in the web reader and the Android app.</span>
+          </article>
+
+          <article class="feature">
+            <div class="feature__top">
+              <span class="label label--accent">02 / Library</span>
+              <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+                <path d="M6.5 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16l-5-4-5 4V5Z"></path>
+                <rect x="19" y="2" width="3" height="3" fill="currentColor" stroke="none"></rect>
+              </svg>
+            </div>
+            <h3>Keep the parts worth keeping.</h3>
+            <p>Bookmark an issue, snapshot a page, or highlight a passage. Your library stays with you through optional passkey sync.</p>
+            <span class="micro">No email required. Sync only if you choose it.</span>
+          </article>
+
+          <article class="feature">
+            <div class="feature__top">
+              <span class="label label--accent">03 / Access</span>
+              <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+                <circle cx="8" cy="12" r="4"></circle>
+                <path d="M12 12h8"></path>
+                <path d="M16 12v4"></path>
+                <path d="M19 12v3"></path>
+                <rect x="19" y="2" width="3" height="3" fill="currentColor" stroke="none"></rect>
+              </svg>
+            </div>
+            <h3>Free, family-friendly, no ads.</h3>
+            <p>More than 100 newsletters across 20 categories, with no ads and no paywall. A reading space you can share with the whole family.</p>
+            <span class="micro">Open in any modern browser. No install needed.</span>
+          </article>
+        </div>
       </div>
-      <div class="about__body">
-        <p>Synthwire is an independent newsletter reader for more than 100 publications across 20 categories. It is free, family-friendly, and built to be read rather than scrolled.</p>
-        <p>No ads. No paywall. No recommendation engine. Just the editions you chose, with a library for the parts worth keeping.</p>
-        <div class="links">
-          <div class="link-group">
-            <a class="text-link" href="https://synthwire.opzay.com/">Open Synthwire</a>
-            <span class="micro">Free web reader</span>
+    </section>
+
+    <section class="band about" id="about" aria-labelledby="about-title">
+      <div class="wrap about__grid">
+        <div class="about__head">
+          <h2 id="about-title" class="title">One quiet place for the whole family.</h2>
+          <figure class="edition">
+            <div class="edition__head">
+              <span class="label label--accent"><span class="mark"></span>From the catalog</span>
+              <span class="micro">Books</span>
+            </div>
+            <p class="edition__source">The Marginalian · Maria Popova</p>
+            <blockquote class="edition__quote">“Here lies the paradox of solitude. Look long and hard enough at yourself in isolation and suddenly you will see the rest of humanity staring back.”</blockquote>
+            <figcaption class="edition__foot">
+              <span class="edition__title">The Art of Solitude</span>
+              <span class="micro">Edition preview · 2 Dec 2026</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="about__body">
+          <p>Synthwire is an independent newsletter reader for more than 100 publications across 20 categories. It is free, family-friendly, and built to be read rather than scrolled.</p>
+          <p>No ads. No paywall. No recommendation engine. Just the editions you chose, with a library for the parts worth keeping.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap closing__inner">
+        <div class="closing__copy">
+          <h2 id="closing-title" class="display">Start reading<span class="period">.</span></h2>
+          <p class="lede">Free in the browser. No account, no ads, no tracking. Take the Android app with you when you leave the desk.</p>
+          <div class="actions">
+            <div class="action">
+              <a class="btn btn--primary" href="https://synthwire.opzay.com/">Open Synthwire</a>
+              <span class="micro">Free web reader</span>
+            </div>
+            <div class="action">
+              <a class="btn" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Download APK</a>
+              <span class="micro">Android 8 or newer. 14.9 MiB.</span>
+            </div>
           </div>
-          <div class="link-group">
-            <a class="text-link text-link--muted" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Download APK</a>
-            <span class="micro">Android 8 or newer</span>
-          </div>
-          <div class="link-group">
-            <a class="text-link text-link--muted" href="https://synthwire.opzay.com/privacy">Privacy</a>
-            <span class="micro">What stays on your device</span>
-          </div>
-          <div class="link-group">
-            <a class="text-link text-link--muted" href="https://synthwire.opzay.com/terms">Terms</a>
-            <span class="micro">The short version</span>
-          </div>
+        </div>
+        <div class="closing__art" aria-hidden="true">
+          <svg class="field" viewBox="0 0 1200 320" preserveAspectRatio="none" role="presentation">
+            <use href="#signal-field"></use>
+          </svg>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer__inner">
+    <div class="wrap footer__grid">
       <div class="footer__brand">
         <a class="brand" href="#top" aria-label="Synthwire home">
           <img src="brand/logo-spectral.png" alt="" width="28" height="28">
           <span>Synthwire<span class="brand__dot">.</span></span>
         </a>
         <p class="footer__note">A free newsletter reader for the whole family. Built independently, with no ads and no tracking.</p>
+        <p class="footer__legal">Copyright 2026 Synthwire</p>
       </div>
-      <div class="footer__links">
-        <a href="#reader">Reader</a>
-        <a href="#catalog">Catalog</a>
-        <a href="#about">About</a>
-        <a href="https://synthwire.opzay.com/privacy">Privacy</a>
-        <a href="https://synthwire.opzay.com/terms">Terms</a>
+
+      <div class="footer__col">
+        <span class="label">Read</span>
+        <div class="footer__links">
+          <a href="#reader">Reader</a>
+          <a href="#catalog">Catalog</a>
+          <a href="#about">About</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <span class="label">Product</span>
+        <div class="footer__links">
+          <a href="https://synthwire.opzay.com/">Open app</a>
+          <a href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Download APK</a>
+          <a href="https://synthwire.opzay.com/privacy">Privacy</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <span class="label">Project</span>
+        <div class="footer__links">
+          <a href="https://github.com/overmydragon/synthwire-web">GitHub</a>
+          <a href="https://github.com/overmydragon/synthwire-web/releases">Releases</a>
+          <a href="https://synthwire.opzay.com/terms">Terms</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -843,12 +1063,13 @@
       var dark = root.dataset.theme !== "light";
       button.textContent = dark ? "Dark" : "Light";
       button.setAttribute("aria-pressed", String(dark));
-      button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      button.setAttribute("aria-label", dark ? "Dark. Switch to light theme" : "Light. Switch to dark theme");
       if (meta) meta.setAttribute("content", dark ? "#05070D" : "#F3F1EC");
     }
 
     button.addEventListener("click", function () {
       var next = root.dataset.theme === "light" ? "dark" : "light";
+      root.classList.add("theme-changing");
       root.dataset.theme = next;
       try {
         localStorage.setItem("synthwire.site-theme", next);
@@ -856,6 +1077,11 @@
         /* storage can be unavailable */
       }
       sync();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          root.classList.remove("theme-changing");
+        });
+      });
     });
 
     sync();

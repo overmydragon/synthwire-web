@@ -6,7 +6,7 @@ Android app and the web client.
 | File | Purpose |
 |---|---|
 | `synthwire.json` | Catalog data: newsletters, categories, and recent issue text (main content, capped). Read by the app with cache-busting. |
-| `index.html` | Flat navy and lime landing page: Archivo display type, real catalog titles, Android APK download and links to the live web app. No paid tiers, no ads. |
+| `index.html` | Editorial navy and lime landing page: Archivo display type, a 1px drafting grid, ruled shelf and feature bands, a real edition preview, a signal-line field, Android APK download and links to the live web app. No paid tiers, no ads. |
 | `fonts/` | Self-hosted Archivo variable font (OFL 1.1), so typography does not depend on third-party font services. |
 | `icons/` + `ICONS.md` | Custom 24px feature icons and their construction rules. |
 
@@ -27,9 +27,10 @@ included.
 
 - Palette: deep navy dark theme and warm paper light theme, each with one lime signal. Two colours and three shades per theme, no cyan, violet, coral, amber or red.
 - Type: Archivo only, Regular and Bold only, four sizes (display, title, body, micro). No Inter, mono or serif cuts.
-- Surfaces: flat panels with 2px corners. No pills, borders, dividers, shadows, glass or blur.
+- Surfaces: flat panels with 2px corners. The public site adds a deliberate 1px drafting grid, 9px corner registration marks, one signal-line field and one framed edition preview. The app remains flat: no pills, borders, dividers, shadows, glass or blur.
 - Themes: Light/Dark toggle in the header, System preference on first load, saved in `synthwire.site-theme`.
-- Motion: hero, signal and feature blocks rise in over 0.55–0.7s; hover and theme transitions run 0.24–0.35s; the glow drifts over 48s; anchors scroll smoothly. Reduced-motion disables it.
-- Micro text: every primary action, feature card, stat and about link carries a short supporting line.
-- Art: no code texture, grid, noise or decorative line art. The wordmark and the custom 24px feature icons are the only marks.
+- Motion: hero copy rises in 0.6s, ruled cells stagger in 0.5s, the signal field drifts over 46s, and hover transitions run 0.22s. Theme switching is instant so text never passes through a low-contrast midpoint. Reduced-motion disables it.
+- Layout: 1152px drafting frame, ruled shelf, stats and feature bands, a 2+1 tablet grid, 3 columns at 900, and a four-column footer.
+- Micro text: every primary action, shelf entry, feature, stat, edition and footer group carries a short supporting line.
+- Art: one signal-line field on the public site. The wordmark and the custom 24px feature icons are the only marks; no noise, texture or gradient decoration.
 - Icons: 2px strokes, square caps and joins, 2px outer radii, one tone and a 3x3 signal square. See `ICONS.md`.
