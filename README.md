@@ -26,10 +26,10 @@ included.
 ## Design notes
 
 - Palette: deep navy dark theme and warm paper light theme, each with one lime signal. Two colours and three shades per theme, no cyan, violet, coral, amber or red.
-- Type: Archivo only, Regular and Bold only, four sizes (display, title, body, micro). No Inter, mono or serif cuts.
+- Type: Archivo only, Regular and Bold only, four sizes: 72px display max, 38px title max, 18px body and 12px micro. No Inter, mono or serif cuts.
 - Surfaces: flat panels with 2px corners. The public site adds a deliberate 1px drafting grid, 9px corner registration marks, one signal-line field and one framed edition preview. The app remains flat: no pills, borders, dividers, shadows, glass or blur.
 - Themes: Light/Dark toggle in the header, System preference on first load, saved in `synthwire.site-theme`.
-- Motion: hero copy rises in 0.6s, ruled cells stagger in 0.5s, the signal field drifts over 46s, and hover transitions run 0.22s. Theme switching is instant so text never passes through a low-contrast midpoint. Reduced-motion disables it.
+- Motion: hero copy rises in 0.6s, ruled cells stagger in 0.5s, the signal field drifts over 46s, and hover transitions run 0.22s. Theme switching is instant so text never passes through a low-contrast midpoint. The reading shelf is a snap-scrolling carousel below 900px that can be dragged with a mouse or swiped on touch. Reduced-motion disables it.
 - Layout: 1152px drafting frame, ruled shelf, stats and feature bands, a 2+1 tablet grid, 3 columns at 900, and a four-column footer.
 - Micro text: every primary action, shelf entry, feature, stat, edition and footer group carries a short supporting line.
 - Art: one signal-line field on the public site. The wordmark and the custom 24px feature icons are the only marks; no noise, texture or gradient decoration.

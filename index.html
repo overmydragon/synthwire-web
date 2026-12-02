@@ -51,9 +51,9 @@
     --cross: #B6FF4A;
     --sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
-    --display: clamp(2.5rem, 7.2vw, 4.75rem);
+    --display: clamp(2.5rem, 7.2vw, 4.5rem);
     --title: clamp(1.875rem, 3.4vw, 2.375rem);
-    --body: 1.0625rem;
+    --body: 1.125rem;
     --micro: 0.75rem;
     --pad: 24px;
   }
@@ -403,6 +403,32 @@
     line-height: 1.55;
   }
 
+  @media (max-width: 899px) {
+    .shelf__grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+    .shelf__grid::-webkit-scrollbar { display: none; }
+    .shelf__cell {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .shelf__grid.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+    .shelf__grid:focus-visible { outline-offset: -3px; }
+  }
+
+  @media (min-width: 640px) and (max-width: 899px) {
+    .shelf__cell { flex-basis: 62%; }
+  }
+
   /* ---------- stats ---------- */
   .band--surface { background: var(--surface); }
   .stats {
@@ -639,9 +665,7 @@
   }
 
   @media (min-width: 640px) and (max-width: 899px) {
-    .shelf__grid,
     .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .shelf__cell:last-child,
     .feature:last-child { grid-column: 1 / -1; }
     .feature:last-child .feature__top { max-width: 34ch; }
     .edition { max-width: 48ch; }
@@ -863,7 +887,7 @@
           <span class="micro">100+ publications</span>
         </div>
 
-        <div class="shelf__grid">
+        <div class="shelf__grid" id="shelf-grid" role="region" aria-label="Publication shelf">
           <article class="shelf__cell">
             <span class="label"><span class="mark"></span>Books</span>
             <p class="shelf__name">The Marginalian</p>
@@ -1085,6 +1109,59 @@
     });
 
     sync();
+  })();
+</script>
+<script>
+  (function () {
+    var shelf = document.getElementById("shelf-grid");
+    if (!shelf) return;
+    var mq = window.matchMedia("(max-width: 899px)");
+
+    function syncFocus() {
+      if (mq.matches) shelf.setAttribute("tabindex", "0");
+      else shelf.removeAttribute("tabindex");
+    }
+    syncFocus();
+    if (mq.addEventListener) mq.addEventListener("change", syncFocus);
+    else mq.addListener(syncFocus);
+
+    var down = false;
+    var startX = 0;
+    var startScroll = 0;
+
+    shelf.addEventListener("pointerdown", function (event) {
+      if (event.pointerType !== "mouse" || !mq.matches) return;
+      if (shelf.scrollWidth <= shelf.clientWidth) return;
+      down = true;
+      startX = event.clientX;
+      startScroll = shelf.scrollLeft;
+      shelf.classList.add("is-dragging");
+      try {
+        shelf.setPointerCapture(event.pointerId);
+      } catch (error) {
+        /* pointer capture can be unavailable */
+      }
+    });
+
+    shelf.addEventListener("pointermove", function (event) {
+      if (!down) return;
+      shelf.scrollLeft = startScroll - (event.clientX - startX);
+    });
+
+    function end(event) {
+      if (!down) return;
+      down = false;
+      shelf.classList.remove("is-dragging");
+      try {
+        shelf.releasePointerCapture(event.pointerId);
+      } catch (error) {
+        /* pointer capture can be unavailable */
+      }
+    }
+
+    shelf.addEventListener("pointerup", end);
+    shelf.addEventListener("pointercancel", end);
+    shelf.addEventListener("pointerleave", end);
   })();
 </script>
 </body>
