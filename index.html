@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0B1119">
 <title>Synthwire. Every newsletter, one clean signal.</title>
 <meta name="description" content="Synthwire is a free, family-friendly newsletter reader with more than 100 publications across 20 categories, complete editions with photos, a personal library and optional passkey sync.">
 <link rel="icon" type="image/png" href="brand/logo-spectral.png">
@@ -20,7 +20,7 @@
             : "light";
       document.documentElement.dataset.theme = theme;
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F3F1EC");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1119" : "#F3F1EC");
     } catch (error) {
       document.documentElement.dataset.theme = "dark";
     }
@@ -45,13 +45,13 @@
 
   :root {
     color-scheme: dark;
-    --page: #000000;
+    --page: #0B1119;
     --surface: #0B1119;
     --surface-2: #111A24;
     --text: #E6EDF5;
     --muted: rgba(230, 237, 245, 0.64);
     --accent: #B6FF4A;
-    --accent-ink: #000000;
+    --accent-ink: #0B1119;
     --accent-text: #B6FF4A;
     --line: rgba(230, 237, 245, 0.14);
     --art: #B6FF4A;
@@ -90,7 +90,7 @@
     --text: #1F1E1C;
     --muted: rgba(31, 30, 28, 0.64);
     --accent: #B6FF4A;
-    --accent-ink: #000000;
+    --accent-ink: #0B1119;
     --accent-text: #4E6A00;
     --line: rgba(31, 30, 28, 0.16);
     --art: #4E6A00;
@@ -1027,71 +1027,66 @@
     }
     .field { animation: none; }
   }
-  /* ---------------------------- marathon HUD ---------------------------- */
+    /* ------------------------- garden shell ------------------------- */
   :root {
-    --page: #000000;
-    --surface: #050505;
-    --surface-2: #1c1c1c;
-    --text: #ffffff;
-    --muted: #8a8a8a;
-    --accent: #c0fe04;
-    --accent-ink: #000000;
-    --accent-text: #c0fe04;
-    --line: #222222;
-    --art: #c0fe04;
-    --art-opacity: 0.12;
-    --glass-tint: transparent;
-    --glass-panel: #050505;
-    --glass-line: #222222;
-    --glass-highlight: transparent;
-    --card-shadow: none;
-    --lift-hover: none;
-    --r-sm: 0px;
-    --r-md: 0px;
-    --r-lg: 0px;
-    --r-xl: 0px;
+    --page: #0b1119;
+    --surface: #0b1119;
+    --surface-2: #111a24;
+    --text: #e6edf5;
+    --muted: rgba(230, 237, 245, 0.64);
+    --accent: #b6ff4a;
+    --accent-ink: #0b1119;
+    --accent-text: #b6ff4a;
+    --line: rgba(182, 255, 74, 0.1);
+    --art: #b6ff4a;
+    --art-opacity: 0.14;
+    --r-sm: 12px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-xl: 24px;
+    --glass-tint: rgba(11, 17, 25, 0.35);
+    --glass-panel: rgba(11, 17, 25, 0.75);
+    --glass-line: rgba(182, 255, 74, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 20px 50px -32px rgba(0, 0, 0, 0.45);
+    --lift-hover: 0 24px 60px -34px rgba(0, 0, 0, 0.55);
   }
   :root[data-theme="light"] {
     --page: #f3f1ec;
     --surface: #faf9f6;
-    --surface-2: #e6e2d8;
-    --text: #111111;
-    --muted: #5a5a5a;
-    --accent: #c0fe04;
-    --accent-ink: #000000;
+    --surface-2: #edebe6;
+    --text: #1f1e1c;
+    --muted: rgba(31, 30, 28, 0.64);
+    --accent: #b6ff4a;
+    --accent-ink: #0b1119;
     --accent-text: #4e6a00;
-    --line: #cfcbc0;
-    --glass-panel: #faf9f6;
-    --glass-line: #cfcbc0;
-    --art-opacity: 0.08;
+    --line: rgba(78, 106, 0, 0.12);
+    --glass-panel: rgba(250, 249, 246, 0.78);
+    --glass-line: rgba(78, 106, 0, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.55);
+    --card-shadow: 0 20px 50px -32px rgba(31, 30, 28, 0.18);
+    --lift-hover: 0 24px 60px -34px rgba(31, 30, 28, 0.24);
   }
 
-  html, body { background: var(--page); }
-  body { color: var(--text); font-family: var(--sans); }
-  .scene, .pane { display: none !important; }
-
-  .scanlines {
-    position: fixed;
+  .scene {
+    display: block !important;
+    inset: -1%;
+    background: url("art/library.jpg") center / cover no-repeat;
+  }
+  .scene::after {
+    content: "";
+    position: absolute;
     inset: 0;
-    z-index: 6;
-    pointer-events: none;
-    background: repeating-linear-gradient(
+    background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.035) 0 1px,
-      transparent 1px 3px
+      color-mix(in srgb, var(--page) 62%, transparent),
+      color-mix(in srgb, var(--page) 88%, transparent)
     );
-    opacity: 0.55;
-    mix-blend-mode: screen;
   }
-  :root[data-theme="light"] .scanlines {
-    background: repeating-linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.04) 0 1px,
-      transparent 1px 3px
-    );
-    opacity: 0.45;
-    mix-blend-mode: multiply;
-  }
+  .pane,
+  .scanlines,
+  .hero__art,
+  .closing__art { display: none !important; }
 
   .marquee {
     position: relative;
@@ -1099,239 +1094,50 @@
     overflow: hidden;
     white-space: nowrap;
     padding: 8px 0;
-    border-bottom: 1px solid var(--line);
-    background: var(--page);
-    color: var(--muted);
-    font-family: var(--mono);
+    border-bottom: 1px solid var(--glass-line);
+    background: color-mix(in srgb, var(--page) 80%, transparent);
+    color: color-mix(in srgb, var(--accent-text) 70%, transparent);
+    font-family: var(--sans);
     font-size: 10px;
-    letter-spacing: 0.06em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
   .marquee__track {
     display: inline-block;
     padding-left: 100%;
-    animation: hud-marquee 34s linear infinite;
+    animation: garden-marquee 42s linear infinite;
   }
-  @keyframes hud-marquee {
+  @keyframes garden-marquee {
     to { transform: translateX(-100%); }
   }
 
-  .site-header {
-    position: sticky;
-    top: 0;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--page);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: none;
-  }
-  .site-header__inner {
-    max-width: 72rem;
-    min-height: 60px;
-    gap: 2rem;
-    padding-inline: max(24px, var(--safe-left)) max(24px, var(--safe-right));
-  }
-  .brand {
-    gap: 0;
-    min-height: 38px;
-    padding: 7px 12px;
-    border-radius: 0;
-    background: var(--accent);
-    color: var(--accent-ink);
-    text-transform: uppercase;
-  }
-  .brand img { display: none; }
-  .brand span {
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-  .brand__dot { color: var(--accent-ink); }
+  .label--accent { color: color-mix(in srgb, var(--accent-text) 60%, transparent); }
 
-  .nav a {
-    padding: 10px 0;
-    border-radius: 0;
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .nav a::after {
-    content: " â†—";
-    color: var(--accent-text);
-    font-size: 0.8em;
-  }
-  .nav a:hover {
-    color: var(--accent-text);
-    background: none;
-  }
-
-  .theme-toggle {
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: transparent;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-  }
-  .theme-toggle[aria-pressed="true"] {
-    background: transparent;
-    color: var(--accent-text);
-  }
-
-  .display,
-  .hero h1,
-  .closing h2 {
-    max-width: 15ch;
-    font-size: clamp(3rem, 8vw, 7rem);
-    font-weight: 900;
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    text-transform: uppercase;
-  }
-  .title {
-    font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-  }
-  .hero__inner {
-    align-items: flex-start;
-    padding-block: 5rem 6rem;
-    text-align: left;
-  }
-  .hero__copy { align-items: flex-start; }
-  .hero .lede { max-width: 52ch; text-align: left; }
-  .hero .actions { justify-content: flex-start; }
-  .hero__art,
-  .closing__art { display: none; }
-
-  .label,
-  .micro,
-  .tag,
-  .nav a,
-  .theme-toggle,
-  .btn,
-  .footer__col .label,
-  .margin-rail,
-  .shelf__head .micro {
-    font-family: var(--mono);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .label { color: var(--muted); }
-  .mark { display: none; }
-
-  .btn {
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: transparent;
-    color: var(--text);
-    font-size: 11px;
-    font-weight: 600;
-  }
-  .btn--primary {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
-  .btn:hover { background: var(--surface-2); }
-  .btn--primary:hover {
-    border-color: var(--text);
-    background: var(--text);
-    color: var(--page);
-  }
-
-  .shelf__grid,
-  .stats,
-  .features {
-    gap: 1px;
-    border: 1px solid var(--line);
-    background: var(--line);
-  }
   .shelf__cell,
   .stat,
-  .feature {
-    border: 0;
-    border-radius: 0;
-    background: var(--page);
-    box-shadow: none;
-  }
-  .shelf__cell::before,
-  .stat::before,
-  .feature::before,
-  .edition::before { display: none; }
-  .shelf__cell:hover,
-  .stat:hover,
-  .feature:hover {
-    transform: none;
-    background: var(--surface);
-    box-shadow: none;
-  }
-  .stat strong {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-  }
+  .feature,
   .edition {
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--page);
-    box-shadow: none;
+    background: var(--glass-panel) !important;
+    border: 1px solid var(--glass-line) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--card-shadow) !important;
   }
-  .feature__icon {
-    top: 0;
-    color: var(--accent-text);
-  }
-
-  .band,
-  .band--surface,
-  .footer { background: var(--page); }
-  main > .band { border-bottom: 1px solid var(--line); }
-  .footer { border-top: 1px solid var(--line); }
-  .footer__links a,
-  .footer__note,
-  .footer__legal {
-    font-family: var(--mono);
-    font-size: 11px;
-  }
-  .footer__links a:hover { color: var(--accent-text); }
-
-  .margin-rail {
-    color: var(--muted);
-    text-shadow: none;
-  }
-  .margin-rail__label { color: var(--muted); }
-  .margin-rail a { color: var(--text); }
-  .margin-rail a.is-current,
-  .margin-rail a.is-current .margin-rail__num,
-  .margin-rail__cta { color: var(--accent-text); }
-  .margin-rail__stat {
-    font-family: var(--sans);
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-  }
-  .margin-rail__stat span {
-    font-family: var(--mono);
-    font-size: 10px;
-  }
-
-  @media (max-width: 420px) {
-    .site-header .brand span {
-      display: inline !important;
-      font-size: 16px;
+  @media (min-width: 900px) {
+    .shelf__cell,
+    .stat,
+    .feature,
+    .edition {
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      backdrop-filter: blur(8px) saturate(120%);
     }
-    .brand { padding: 7px 9px; }
+  }
+
+  .margin-rail__label {
+    color: color-mix(in srgb, var(--accent-text) 60%, transparent);
+  }
+  .margin-rail a.is-current {
+    color: var(--accent-text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1395,7 +1201,7 @@
   </header>
 
   <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">SYS_STATUS: ONLINE // 100+ PUBLICATIONS // 20 CATEGORIES // FREE // NO ADS // NO PAYWALL // EDITION 04.12.26 // SYS_STATUS: ONLINE // 100+ PUBLICATIONS // 20 CATEGORIES // FREE // NO ADS // NO PAYWALL // EDITION 04.12.26 // </div>
+    <div class="marquee__track">LIVE // UPDATED JUST NOW // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO PAYWALL // FREE // LIVE // UPDATED JUST NOW // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO PAYWALL // FREE // </div>
   </div>
 
   <main id="main" tabindex="-1">
@@ -1638,7 +1444,7 @@
       button.textContent = dark ? "Dark" : "Light";
       button.setAttribute("aria-pressed", String(dark));
       button.setAttribute("aria-label", dark ? "Dark. Switch to light theme" : "Light. Switch to dark theme");
-      if (meta) meta.setAttribute("content", dark ? "#000000" : "#F3F1EC");
+      if (meta) meta.setAttribute("content", dark ? "#0B1119" : "#F3F1EC");
     }
 
     button.addEventListener("click", function () {
