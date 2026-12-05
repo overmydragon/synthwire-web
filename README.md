@@ -25,15 +25,14 @@ included.
 
 ## Design notes
 
-- Palette: deep navy dark theme and warm paper light theme, each with one lime signal. Two colours and three shades per theme, no cyan, violet, coral, amber or red. Lime is reserved for actions (primary buttons, focus, selection, the active theme), the brand dot and the signal field; section labels and feature icons stay neutral so the primary action is the only thing that leads.
-- Type: Archivo only, Regular and Bold only, four sizes: 72px display max, 38px title max, 18px body and 12px micro. No Inter, mono or serif cuts.
-- Spacing: layout spacing runs on a 4/8 scale (4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160). The 1px hairlines and the 2px icon nudge are deliberate exceptions.
-- Surfaces: a fixed 18px frosted pane (42% page tint, 1px hairline) over a hand-built topographic scene, with 24px glass cards, 18px buttons and 12px pills. The sharp scene shows in the margins at 1440 and wider; below that the pane fills the viewport. The app mirrors the material: 28px pane, 24px cards and a 22px dock blur.
-- Glass budget: two blurred layers maximum (pane and header), no nested glass, no animated blur. `@supports` falls back to a 92% solid surface and reduced-transparency is respected.
+- Palette: black `#000` with acid `#C0FE04` in dark, and warm paper `#F3F1EC` with ink `#111` in light. Acid is reserved for primary actions, active states, focus and small data marks; everything else is white/ink, `#8A8A8A` muted (dark) or `#5A5A5A` (light), and `#222`/`#CFCBC0` hairlines.
+- Type: Archivo 900 for display and body, JetBrains Mono for labels and micro text. Display runs `clamp(3rem, 8vw, 7rem)` (112px cap) at 0.85 line-height and -0.05em tracking; body 18px; micro 12px.
+- Spacing: layout spacing runs on a 4/8 scale (4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160). Hairlines are 1px exceptions.
+- Surfaces: flat black with 1px `#222` hairlines and 0px corners. No glass, blur, shadows or rounded cards. The site header is a 60px sticky bar with an acid wordmark block, a status marquee below it and fixed scanlines over the page. The app mirrors it with square cards and a 52px black dock.
 - Themes: Light/Dark toggle in the header, System preference on first load, saved in `synthwire.site-theme`.
-- Motion: hero copy rises in 0.6s, ruled cells stagger in 0.5s, the signal field drifts over 46s, a specular highlight follows the pointer across the glass cards (max 0.16 alpha), cards lift 2px over 220ms, hover colour runs 0.22s and press feedback is 150ms on Material's `cubic-bezier(0.2, 0, 0, 1)` decelerate curve. Theme switching is instant so text never passes through a low-contrast midpoint. The reading shelf is a snap-scrolling carousel below 900px that can be dragged with a mouse or swiped on touch. Reduced-motion disables all of it.
-- Interaction: every control is at least 44px tall on touch, and the header CTA is neutral so only one lime action leads the page. This follows the 12-principle anti-slop audit (hierarchy, whitespace, 4/8 grid, type scale, one accent, contrast, optical alignment, empty state, skeleton, micro-interaction, affordance, restraint); empty state and skeleton are not applicable because the page has no async data.
-- Layout: 1152px frosted pane, fixed side rails at 1440 and wider (section index on the left, catalog stats and links on the right), card bands in three columns at 900, a 2+1 tablet grid, and a four-column footer.
+- Motion: the marquee runs 34s linear, hero copy rises in 0.6s, cells stagger in 0.5s, hover colour runs 0.15–0.22s and press feedback is 150ms on Material's `cubic-bezier(0.2, 0, 0, 1)`. Theme switching is instant. The reading shelf is a snap-scrolling carousel below 900px that can be dragged with a mouse or swiped on touch. Reduced-motion stops the marquee and entrance motion.
+- Interaction: every control is at least 44px tall on touch, and one acid action leads the page.
+- Layout: 60px header, hairline card grids in three columns at 900, fixed side rails at 1440 and wider (section index left, catalog stats and links right), a 2+1 tablet grid, and a four-column footer.
 - Micro text: every primary action, shelf entry, feature, stat, edition and footer group carries a short supporting line.
-- Art: one hand-authored topographic contour scene, rasterised to WebP for dark and light (40–70KB each), with one quieter signal-line field in the hero. No stock imagery and no AI-generated gradients.
-- Icons: 2px strokes, square caps and joins, 2px outer radii, one tone and a 3x3 signal square. See `ICONS.md`.
+- Art: no imagery. The HUD texture is the design: scanlines, the status marquee and 1px grids. Archivo 900 and JetBrains Mono are the only typefaces.
+- Icons: 2px strokes, square caps and joins, 0px outer radii, one tone and a 3x3 signal square. See `ICONS.md`.
