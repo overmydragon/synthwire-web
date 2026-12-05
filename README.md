@@ -25,11 +25,13 @@ included.
 
 ## Design notes
 
-- Palette: deep navy dark theme and warm paper light theme, each with one lime signal. Two colours and three shades per theme, no cyan, violet, coral, amber or red.
+- Palette: deep navy dark theme and warm paper light theme, each with one lime signal. Two colours and three shades per theme, no cyan, violet, coral, amber or red. Lime is reserved for actions (primary buttons, focus, selection, the active theme), the brand dot and the signal field; section labels and feature icons stay neutral so the primary action is the only thing that leads.
 - Type: Archivo only, Regular and Bold only, four sizes: 72px display max, 38px title max, 18px body and 12px micro. No Inter, mono or serif cuts.
+- Spacing: layout spacing runs on a 4/8 scale (4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160). The 1px drafting rules and the 2px icon nudge are deliberate exceptions.
 - Surfaces: flat panels with 2px corners. The public site adds a deliberate 1px drafting grid, 9px corner registration marks, one signal-line field and one framed edition preview. The app remains flat: no pills, borders, dividers, shadows, glass or blur.
 - Themes: Light/Dark toggle in the header, System preference on first load, saved in `synthwire.site-theme`.
-- Motion: hero copy rises in 0.6s, ruled cells stagger in 0.5s, the signal field drifts over 46s, and hover transitions run 0.22s. Theme switching is instant so text never passes through a low-contrast midpoint. The reading shelf is a snap-scrolling carousel below 900px that can be dragged with a mouse or swiped on touch. Reduced-motion disables it.
+- Motion: hero copy rises in 0.6s, ruled cells stagger in 0.5s, the signal field drifts over 46s, hover colour runs 0.22s and press feedback is 150ms on Material's `cubic-bezier(0.2, 0, 0, 1)` decelerate curve. Theme switching is instant so text never passes through a low-contrast midpoint. The reading shelf is a snap-scrolling carousel below 900px that can be dragged with a mouse or swiped on touch. Reduced-motion disables it.
+- Interaction: every control is at least 44px tall on touch, and the header CTA is neutral so only one lime action leads the page. This follows the 12-principle anti-slop audit (hierarchy, whitespace, 4/8 grid, type scale, one accent, contrast, optical alignment, empty state, skeleton, micro-interaction, affordance, restraint); empty state and skeleton are not applicable because the page has no async data.
 - Layout: 1152px drafting frame, ruled shelf, stats and feature bands, a 2+1 tablet grid, 3 columns at 900, and a four-column footer.
 - Micro text: every primary action, shelf entry, feature, stat, edition and footer group carries a short supporting line.
 - Art: one signal-line field on the public site. The wordmark and the custom 24px feature icons are the only marks; no noise, texture or gradient decoration.
