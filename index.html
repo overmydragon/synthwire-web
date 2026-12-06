@@ -830,7 +830,6 @@
   }
   .action { min-width: 0; text-align: left; }
   .action .micro { margin-top: 0.5rem; }
-
   @media (min-width: 760px) {
     .action { text-align: center; }
     .action .micro { text-align: center; }
@@ -1154,7 +1153,7 @@
     z-index: 2;
     overflow: hidden;
     white-space: nowrap;
-    padding: 9px 0;
+    padding: 8px 0;
     border-bottom: 1px solid var(--line);
     background: var(--page);
     color: var(--muted);
@@ -1222,6 +1221,7 @@
     margin-top: 2.5rem;
   }
   .action .micro { margin-top: 0.5rem; }
+  .action { text-align: left; }
 
   /* buttons */
   .btn {
@@ -1261,12 +1261,13 @@
   .section__head .lede { max-width: 44ch; }
 
   /* hairline grids */
-  .shelf__head { padding: 2rem 0 1.25rem; }
+  .shelf__head { padding: 2rem 0 1rem; }
   .shelf__grid,
   .stats,
   .features {
     gap: 1px;
     border: 1px solid var(--line);
+    border-bottom: 0;
     background: var(--line);
     margin-inline: 0;
   }
@@ -1323,8 +1324,7 @@
 
   /* footer */
   .footer {
-    border-top: 1px solid var(--line);
-    padding-block: 0;
+    border-top: 0;
   }
   .footer__grid { gap: 2rem; padding-block: 3rem; }
   .footer__note,
