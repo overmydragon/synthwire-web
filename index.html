@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0B1119">
+<meta name="theme-color" content="#050505">
 <title>Synthwire. Every newsletter, one clean signal.</title>
 <meta name="description" content="Synthwire is a free, family-friendly newsletter reader with more than 100 publications across 20 categories, complete editions with photos, a personal library and optional passkey sync.">
 <link rel="icon" type="image/png" href="brand/logo-spectral.png">
@@ -20,7 +20,7 @@
             : "light";
       document.documentElement.dataset.theme = theme;
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1119" : "#F3F1EC");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#050505" : "#F2F0EA");
     } catch (error) {
       document.documentElement.dataset.theme = "dark";
     }
@@ -1089,26 +1089,28 @@
     border: 0;
     border-bottom: 1px solid var(--line);
     border-radius: 0;
-    background: color-mix(in srgb, var(--page) 94%, transparent);
+    background: var(--page);
     box-shadow: none;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
   }
   .site-header__inner {
-    max-width: 96rem;
     min-height: 64px;
     gap: 2rem;
-    padding-inline: max(24px, var(--safe-left)) max(24px, var(--safe-right));
   }
   .brand {
-    gap: 0;
+    gap: 8px;
     min-height: 0;
     padding: 7px 10px;
     border-radius: 0;
     background: var(--accent);
     color: var(--accent-ink);
   }
-  .brand img { display: none; }
+  .brand img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 0;
+  }
   .brand span {
     font-size: 18px;
     font-weight: 900;
@@ -1167,8 +1169,13 @@
     display: inline-block;
     padding-left: 100%;
     animation: hud-marquee 40s linear infinite;
+    animation-delay: -18s;
   }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
   @keyframes hud-marquee { to { transform: translateX(-100%); } }
+  @media (max-width: 899px) {
+    .marquee { display: none; }
+  }
 
   /* type */
   .display,
@@ -1212,9 +1219,9 @@
     padding-block: 5rem 6rem;
     text-align: left;
   }
-  .hero__copy { align-items: flex-start; }
-  .hero h1 { margin-bottom: 2rem; }
-  .hero .lede { max-width: 46ch; text-align: left; }
+  .hero__copy { width: 100%; align-items: flex-start; }
+  .hero h1 { width: 100%; max-width: 14ch; margin-bottom: 2rem; }
+  .hero .lede { width: 100%; max-width: 46ch; text-align: left; }
   .hero .actions {
     justify-content: flex-start;
     gap: 1rem;
@@ -1367,11 +1374,101 @@
     .wrap { border-inline: 1px solid var(--line); }
   }
   @media (max-width: 420px) {
-    .site-header .brand span { display: inline !important; font-size: 16px; }
-    .site-header__inner { gap: 0.75rem; }
+    .site-header .brand { gap: 6px; padding: 6px 8px; }
+    .site-header .brand span { display: inline !important; font-size: 15px; }
+    .site-header .brand img { width: 18px; height: 18px; }
+    .site-header__inner { gap: 8px; }
+    .site-header .theme-toggle { min-height: 32px; padding: 6px 8px; }
+    .site-header .header-action .btn { min-height: 32px; padding: 6px 10px; }
+    .hero h1 { font-size: clamp(2.25rem, 11.2vw, 3rem); }
   }
+  /* motion + interaction */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 2px;
+    pointer-events: none;
+    background: transparent;
+  }
+  .scroll-progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  .shelf__cell,
+  .stat,
+  .feature,
+  .about__head,
+  .about__body,
+  .closing__copy { animation: none; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav a { position: relative; }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav a:hover::after,
+  .nav a:focus-visible::after { transform: scaleX(1); }
+
+  .btn,
+  .theme-toggle {
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.12s ease;
+  }
+  .btn:active,
+  .theme-toggle:active { transform: scale(0.96); }
+  .brand:active { transform: scale(0.98); }
+
+  .stat strong,
+  .micro,
+  .label,
+  .marquee,
+  .margin-rail { font-variant-numeric: tabular-nums; }
+  .section__head h2,
+  .closing h2 { text-wrap: balance; }
+  .lede,
+  .feature p,
+  .edition__quote { text-wrap: pretty; }
+
+  .shell img { border-radius: 0 !important; }
+
+  @media (min-width: 768px) {
+    .site-header__inner { border-inline-color: transparent; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .marquee__track { animation: none; padding-left: 0; }
+    .reveal { opacity: 1; transform: none; transition: none; }
   }
 </style>
 
@@ -1380,6 +1477,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="signal-field" viewBox="0 0 1200 320"><g fill="none" stroke="var(--art)" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 8.0L30 8.5L60 8.8L90 8.9L120 8.9L150 8.7L180 8.6L210 8.6L240 8.6L270 8.5L300 8.1L330 7.4L360 6.6L390 5.8L420 5.3L450 5.5L480 6.1L510 6.8L540 7.4L570 7.8L600 8.4L630 9.9L660 12.4L690 15.5L720 17.6L750 17.6L780 15.0L810 11.0L840 7.2L870 4.8L900 4.1L930 4.0L960 3.8L990 3.0L1020 2.4L1050 2.5L1080 3.9L1110 6.0L1140 8.1L1170 9.5L1200 10.1"/><path d="M0 20.2L30 21.0L60 21.2L90 21.2L120 21.0L150 20.7L180 20.6L210 20.5L240 20.4L270 20.2L300 19.8L330 19.1L360 18.3L390 17.8L420 17.7L450 18.2L480 19.2L510 20.3L540 21.1L570 21.6L600 22.3L630 23.7L660 26.0L690 28.2L720 29.1L750 27.6L780 24.0L810 19.4L840 15.8L870 14.1L900 14.1L930 14.8L960 15.2L990 15.2L1020 15.2L1050 16.0L1080 17.7L1110 19.9L1140 21.8L1170 22.8L1200 22.9"/><path d="M0 32.3L30 33.4L60 33.5L90 33.3L120 32.9L150 32.6L180 32.4L210 32.3L240 32.2L270 31.9L300 31.5L330 30.9L360 30.3L390 30.1L420 30.4L450 31.3L480 32.6L510 33.8L540 34.6L570 35.1L600 35.6L630 36.8L660 38.4L690 39.6L720 39.3L750 36.7L780 32.3L810 27.8L840 24.8L870 24.1L900 25.2L930 26.8L960 27.9L990 28.4L1020 28.9L1050 30.0L1080 31.8L1110 33.8L1140 35.3L1170 35.7L1200 35.3"/><path d="M0 44.5L30 45.6L60 45.5L90 45.2L120 44.8L150 44.4L180 44.2L210 44.1L240 44.0L270 43.8L300 43.4L330 43.0L360 42.6L390 42.7L420 43.4L450 44.6L480 46.1L510 47.2L540 47.9L570 48.0L600 48.2L630 48.8L660 49.7L690 50.0L720 48.6L750 45.2L780 40.6L810 36.7L840 34.8L870 35.4L900 37.6L930 40.0L960 41.5L990 42.3L1020 43.0L1050 44.2L1080 45.9L1110 47.4L1140 48.3L1170 48.1L1200 47.2"/><path d="M0 56.6L30 57.7L60 57.5L90 57.0L120 56.5L150 56.2L180 56.0L210 56.0L240 55.9L270 55.8L300 55.5L330 55.3L360 55.2L390 55.6L420 56.6L450 58.0L480 59.4L510 60.3L540 60.5L570 60.2L600 59.9L630 60.0L660 60.1L690 59.6L720 57.5L750 53.7L780 49.6L810 46.6L840 46.2L870 48.2L900 51.4L930 54.2L960 55.9L990 56.7L1020 57.3L1050 58.3L1080 59.5L1110 60.5L1140 60.7L1170 60.0L1200 58.8"/><path d="M0 68.8L30 69.7L60 69.3L90 68.8L120 68.3L150 68.0L180 67.9L210 68.0L240 68.0L270 68.0L300 67.9L330 67.8L360 68.0L390 68.6L420 69.7L450 71.1L480 72.3L510 72.8L540 72.5L570 71.7L600 70.8L630 70.4L660 70.0L690 68.9L720 66.5L750 63.0L780 59.6L810 58.0L840 59.0L870 62.3L900 66.2L930 69.2L960 70.7L990 71.1L1020 71.3L1050 71.8L1080 72.6L1110 73.0L1140 72.6L1170 71.5L1200 70.0"/><path d="M0 81.0L30 81.5L60 81.0L90 80.5L120 80.1L150 79.9L180 80.0L210 80.1L240 80.3L270 80.4L300 80.4L330 80.5L360 80.8L390 81.6L420 82.7L450 84.0L480 84.8L510 84.7L540 83.8L570 82.4L600 81.2L630 80.4L660 79.8L690 78.5L720 76.2L750 73.3L780 71.0L810 70.9L840 73.4L870 77.5L900 81.7L930 84.4L960 85.3L990 85.1L1020 84.7L1050 84.7L1080 84.9L1110 84.7L1140 83.9L1170 82.5L1200 81.0"/><path d="M0 93.1L30 93.2L60 92.8L90 92.3L120 92.0L150 92.0L180 92.2L210 92.5L240 92.7L270 92.9L300 93.0L330 93.2L360 93.6L390 94.4L420 95.5L450 96.4L480 96.7L510 96.0L540 94.5L570 92.8L600 91.3L630 90.5L660 89.9L690 88.9L720 87.0L750 84.9L780 83.9L810 85.2L840 88.8L870 93.4L900 97.4L930 99.3L960 99.3L990 98.2L1020 97.2L1050 96.7L1080 96.4L1110 95.9L1140 94.9L1170 93.4L1200 92.1"/><path d="M0 105.3L30 105.0L60 104.6L90 104.2L120 104.1L150 104.2L180 104.6L210 105.0L240 105.3L270 105.5L300 105.6L330 105.8L360 106.3L390 107.0L420 107.8L450 108.3L480 108.1L510 106.9L540 104.9L570 103.0L600 101.6L630 101.0L660 100.8L690 100.2L720 99.0L750 97.9L780 98.2L810 100.6L840 104.8L870 109.4L900 112.6L930 113.4L960 112.3L990 110.4L1020 108.8L1050 107.9L1080 107.4L1110 106.7L1140 105.6L1170 104.3L1200 103.3"/><path d="M0 117.4L30 116.8L60 116.5L90 116.3L120 116.3L150 116.6L180 117.1L210 117.5L240 117.9L270 118.0L300 118.1L330 118.3L360 118.7L390 119.2L420 119.8L450 119.8L480 119.1L510 117.4L540 115.3L570 113.4L600 112.4L630 112.3L660 112.7L690 112.7L720 112.3L750 112.1L780 113.3L810 116.5L840 120.8L870 124.8L900 126.8L930 126.3L960 124.1L990 121.4L1020 119.5L1050 118.5L1080 118.0L1110 117.4L1140 116.5L1170 115.5L1200 114.8"/><path d="M0 129.6L30 128.8L60 128.6L90 128.5L120 128.7L150 129.1L180 129.7L210 130.1L240 130.4L270 130.5L300 130.5L330 130.6L360 130.8L390 131.2L420 131.4L450 131.0L480 129.9L510 128.0L540 125.9L570 124.4L600 124.0L630 124.6L660 125.6L690 126.3L720 126.5L750 127.1L780 128.9L810 132.2L840 136.2L870 139.1L900 139.8L930 137.9L960 134.7L990 131.6L1020 129.7L1050 128.9L1080 128.6L1110 128.2L1140 127.6L1170 127.0L1200 126.8"/><path d="M0 141.8L30 140.9L60 140.8L90 140.9L120 141.2L150 141.7L180 142.3L210 142.7L240 142.9L270 142.8L300 142.7L330 142.7L360 142.7L390 142.9L420 142.7L450 142.1L480 140.7L510 138.7L540 136.9L570 136.0L600 136.4L630 137.9L660 139.5L690 140.7L720 141.4L750 142.3L780 144.2L810 147.3L840 150.4L870 152.1L900 151.2L930 148.2L960 144.4L990 141.2L1020 139.6L1050 139.2L1080 139.4L1110 139.4L1140 139.2L1170 139.0L1200 139.2"/><path d="M0 153.9L30 153.2L60 153.2L90 153.4L120 153.8L150 154.3L180 154.8L210 155.1L240 155.1L270 155.0L300 154.7L330 154.5L360 154.4L390 154.4L420 154.0L450 153.2L480 151.7L510 150.0L540 148.7L570 148.6L600 149.8L630 152.0L660 154.1L690 155.5L720 156.2L750 157.1L780 158.8L810 161.3L840 163.3L870 163.5L900 161.4L930 157.5L960 153.5L990 150.7L1020 149.7L1050 150.0L1080 150.7L1110 151.2L1140 151.3L1170 151.5L1200 151.9"/><path d="M0 166.1L30 165.6L60 165.7L90 166.0L120 166.4L150 166.9L180 167.2L210 167.4L240 167.2L270 166.9L300 166.5L330 166.2L360 166.0L390 165.9L420 165.4L450 164.5L480 163.1L510 161.8L540 161.2L570 161.9L600 163.9L630 166.6L660 168.9L690 170.1L720 170.6L750 171.1L780 172.2L810 173.8L840 174.7L870 173.6L900 170.5L930 166.2L960 162.5L990 160.5L1020 160.4L1050 161.5L1080 162.8L1110 163.6L1140 164.0L1170 164.4L1200 165.0"/><path d="M0 178.2L30 178.1L60 178.2L90 178.5L120 178.9L150 179.3L180 179.5L210 179.4L240 179.1L270 178.6L300 178.2L330 177.8L360 177.6L390 177.4L420 177.0L450 176.1L480 175.1L510 174.3L540 174.4L570 175.9L600 178.5L630 181.3L660 183.4L690 184.2L720 184.1L750 183.9L780 184.3L810 184.9L840 184.7L870 182.8L900 179.1L930 174.9L960 171.9L990 170.9L1020 171.9L1050 173.8L1080 175.5L1110 176.6L1140 177.1L1170 177.5L1200 178.1"/><path d="M0 190.4L30 190.6L60 190.7L90 191.0L120 191.3L150 191.5L180 191.6L210 191.3L240 190.9L270 190.3L300 189.8L330 189.5L360 189.3L390 189.2L420 188.8L450 188.2L480 187.5L510 187.3L540 188.1L570 190.2L600 193.1L630 195.8L660 197.3L690 197.3L720 196.3L750 195.4L780 195.1L810 194.9L840 193.9L870 191.4L900 187.7L930 184.1L960 182.2L990 182.4L1020 184.4L1050 186.9L1080 188.9L1110 190.0L1140 190.4L1170 190.7L1200 191.1"/><path d="M0 202.6L30 203.0L60 203.1L90 203.3L120 203.5L150 203.6L180 203.5L210 203.1L240 202.5L270 202.0L300 201.5L330 201.3L360 201.2L390 201.2L420 201.1L450 200.7L480 200.4L510 200.7L540 202.1L570 204.5L600 207.3L630 209.5L660 210.2L690 209.2L720 207.3L750 205.7L780 204.8L810 204.2L840 202.8L870 200.2L900 196.9L930 194.3L960 193.6L990 195.1L1020 197.9L1050 200.8L1080 202.7L1110 203.6L1140 203.7L1170 203.8L1200 204.0"/><path d="M0 214.7L30 215.3L60 215.4L90 215.5L120 215.6L150 215.5L180 215.3L210 214.8L240 214.2L270 213.7L300 213.3L330 213.3L360 213.4L390 213.6L420 213.6L450 213.5L480 213.6L510 214.3L540 216.0L570 218.5L600 220.9L630 222.3L660 221.9L690 219.8L720 217.2L750 215.2L780 214.0L810 213.3L840 212.0L870 209.7L900 207.2L930 205.8L960 206.3L990 208.9L1020 212.2L1050 215.1L1080 216.7L1110 217.1L1140 216.9L1170 216.5L1200 216.5"/><path d="M0 226.9L30 227.5L60 227.5L90 227.5L120 227.5L150 227.4L180 227.0L210 226.5L240 225.9L270 225.5L300 225.3L330 225.5L360 225.8L390 226.2L420 226.4L450 226.6L480 226.9L510 227.9L540 229.6L570 231.8L600 233.6L630 234.0L660 232.5L690 229.5L720 226.4L750 224.3L780 223.3L810 222.8L840 221.9L870 220.3L900 218.8L930 218.6L960 220.3L990 223.5L1020 227.0L1050 229.5L1080 230.5L1110 230.3L1140 229.5L1170 228.9L1200 228.6"/><path d="M0 239.0L30 239.6L60 239.5L90 239.4L120 239.3L150 239.1L180 238.8L210 238.3L240 237.8L270 237.5L300 237.6L330 238.0L360 238.5L390 239.0L420 239.4L450 239.7L480 240.1L510 241.1L540 242.7L570 244.4L600 245.3L630 244.6L660 242.1L690 238.6L720 235.4L750 233.5L780 233.1L810 233.3L840 233.1L870 232.3L900 231.8L930 232.6L960 235.0L990 238.5L1020 241.8L1050 243.7L1080 243.9L1110 242.9L1140 241.7L1170 240.8L1200 240.3"/><path d="M0 251.2L30 251.5L60 251.3L90 251.2L120 251.1L150 250.9L180 250.6L210 250.2L240 249.9L270 249.8L300 250.1L330 250.6L360 251.3L390 251.9L420 252.3L450 252.6L480 253.0L510 253.9L540 255.1L570 256.2L600 256.2L630 254.5L660 251.3L690 247.5L720 244.7L750 243.6L780 244.1L810 245.1L840 245.6L870 245.6L900 245.9L930 247.4L960 250.3L990 253.6L1020 256.2L1050 257.2L1080 256.5L1110 254.9L1140 253.3L1170 252.3L1200 251.7"/><path d="M0 263.4L30 263.3L60 263.2L90 263.1L120 263.0L150 262.8L180 262.5L210 262.2L240 262.1L270 262.2L300 262.7L330 263.4L360 264.2L390 264.7L420 265.1L450 265.2L480 265.5L510 266.0L540 266.8L570 267.2L600 266.4L630 264.0L660 260.4L690 256.9L720 254.8L750 254.8L780 256.3L810 258.2L840 259.4L870 260.0L900 260.8L930 262.6L960 265.4L990 268.2L1020 269.9L1050 269.9L1080 268.4L1110 266.3L1140 264.5L1170 263.4L1200 263.0"/><path d="M0 275.5L30 275.1L60 275.0L90 275.0L120 274.9L150 274.8L180 274.6L210 274.5L240 274.5L270 274.8L300 275.5L330 276.2L360 276.9L390 277.4L420 277.5L450 277.4L480 277.4L510 277.7L540 277.9L570 277.7L600 276.3L630 273.5L660 269.9L690 267.1L720 266.1L750 267.4L780 270.0L810 272.6L840 274.2L870 275.0L900 276.0L930 277.7L960 280.0L990 282.0L1020 282.7L1050 281.7L1080 279.4L1110 277.1L1140 275.3L1170 274.5L1200 274.3"/><path d="M0 287.7L30 287.0L60 286.9L90 287.0L120 287.0L150 287.0L180 286.9L210 286.9L240 287.1L270 287.5L300 288.2L330 289.0L360 289.5L390 289.8L420 289.6L450 289.3L480 289.0L510 288.8L540 288.7L570 288.0L600 286.2L630 283.4L660 280.3L690 278.5L720 278.8L750 281.3L780 284.8L810 287.8L840 289.4L870 290.1L900 290.8L930 292.0L960 293.7L990 294.7L1020 294.4L1050 292.6L1080 289.9L1110 287.5L1140 286.0L1170 285.6L1200 285.8"/><path d="M0 299.8L30 298.9L60 298.9L90 299.1L120 299.3L150 299.3L180 299.3L210 299.4L240 299.7L270 300.2L300 300.9L330 301.5L360 301.9L390 301.8L420 301.4L450 300.7L480 300.1L510 299.8L540 299.4L570 298.4L600 296.6L630 294.0L660 291.8L690 291.2L720 292.9L750 296.4L780 300.4L810 303.3L840 304.6L870 304.7L900 304.8L930 305.4L960 306.2L990 306.3L1020 305.2L1050 302.8L1080 300.0L1110 297.9L1140 296.9L1170 297.0L1200 297.6"/><path d="M0 312.0L30 310.9L60 311.1L90 311.4L120 311.6L150 311.8L180 311.8L210 312.0L240 312.3L270 312.8L300 313.4L330 313.8L360 313.9L390 313.6L420 312.8L450 311.9L480 311.2L510 310.7L540 310.2L570 309.3L600 307.7L630 305.7L660 304.5L690 305.1L720 307.9L750 312.2L780 316.2L810 318.6L840 319.0L870 318.3L900 317.6L930 317.5L960 317.5L990 317.0L1020 315.2L1050 312.6L1080 310.1L1110 308.5L1140 308.2L1170 308.8L1200 309.9"/></g></symbol></svg>
 
 <a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
 
 <div class="shell">
   <aside class="margin-rail margin-rail--left" aria-label="Section index">
@@ -1405,7 +1503,7 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="#top" aria-label="Synthwire home">
-        <img src="brand/logo-spectral.png" alt="" width="28" height="28">
+        <img src="brand/logo-terminal.png" alt="" width="22" height="22">
         <span>Synthwire<span class="brand__dot">.</span></span>
       </a>
 
@@ -1576,11 +1674,11 @@
               <span class="label label--accent"><span class="mark"></span>From the catalog</span>
               <span class="micro">Books</span>
             </div>
-            <p class="edition__source">The Marginalian Â· Maria Popova</p>
-            <blockquote class="edition__quote">â€œHere lies the paradox of solitude. Look long and hard enough at yourself in isolation and suddenly you will see the rest of humanity staring back.â€</blockquote>
+            <p class="edition__source">The Marginalian &middot; Maria Popova</p>
+            <blockquote class="edition__quote">&ldquo;Here lies the paradox of solitude. Look long and hard enough at yourself in isolation and suddenly you will see the rest of humanity staring back.&rdquo;</blockquote>
             <figcaption class="edition__foot">
               <span class="edition__title">The Art of Solitude</span>
-              <span class="micro">Edition preview Â· 2 Dec 2026</span>
+              <span class="micro">Edition preview &middot; 2 Dec 2026</span>
             </figcaption>
           </figure>
         </div>
@@ -1620,7 +1718,7 @@
     <div class="wrap footer__grid">
       <div class="footer__brand">
         <a class="brand" href="#top" aria-label="Synthwire home">
-          <img src="brand/logo-spectral.png" alt="" width="28" height="28">
+          <img src="brand/logo-terminal.png" alt="" width="22" height="22">
           <span>Synthwire<span class="brand__dot">.</span></span>
         </a>
         <p class="footer__note">A free newsletter reader for the whole family. Built independently, with no ads and no tracking.</p>
@@ -1669,7 +1767,7 @@
       button.textContent = dark ? "Dark" : "Light";
       button.setAttribute("aria-pressed", String(dark));
       button.setAttribute("aria-label", dark ? "Dark. Switch to light theme" : "Light. Switch to dark theme");
-      if (meta) meta.setAttribute("content", dark ? "#0B1119" : "#F3F1EC");
+      if (meta) meta.setAttribute("content", dark ? "#050505" : "#F2F0EA");
     }
 
     button.addEventListener("click", function () {
@@ -1771,72 +1869,58 @@
   })();
 
   (function () {
-    var pane = document.querySelector(".pane");
-    if (!pane) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    var bar = document.querySelector(".scroll-progress span");
+    if (!bar) return;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + progress + ")";
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  })();
+
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    var cards = Array.prototype.slice.call(
-      document.querySelectorAll(".shelf__cell, .stat, .feature, .edition")
+    var nodes = Array.prototype.slice.call(
+      document.querySelectorAll(
+        ".section__head, .shelf__grid, .stats, .features, .about__head, .about__body, .closing__copy"
+      )
     );
-    var rects = new Map();
-    var raf = 0;
-    var last = null;
+    if (!nodes.length) return;
 
-    function cache() {
-      rects.clear();
-      rects.set(pane, pane.getBoundingClientRect());
-      cards.forEach(function (card) {
-        if (card.offsetParent) rects.set(card, card.getBoundingClientRect());
-      });
-    }
-
-    cache();
-    window.addEventListener(
-      "resize",
-      function () {
-        clearTimeout(cache.timer);
-        cache.timer = setTimeout(cache, 150);
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        });
       },
-      { passive: true }
-    );
-    window.addEventListener(
-      "scroll",
-      function () {
-        clearTimeout(cache.scrollTimer);
-        cache.scrollTimer = setTimeout(cache, 120);
-      },
-      { passive: true }
-    );
-    window.addEventListener(
-      "pointermove",
-      function (event) {
-        last = event;
-        if (!raf) raf = requestAnimationFrame(apply);
-      },
-      { passive: true }
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
     );
 
-    function apply() {
-      raf = 0;
-      if (!last) return;
-      var x = last.clientX;
-      var y = last.clientY;
-      rects.forEach(function (rect, element) {
-        if (!rect || x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) return;
-        element.style.setProperty("--mx", (((x - rect.left) / rect.width) * 100).toFixed(1) + "%");
-        element.style.setProperty("--my", (((y - rect.top) / rect.height) * 100).toFixed(1) + "%");
-      });
-    }
-
-    document.documentElement.addEventListener(
-      "pointerleave",
-      function () {
-        pane.style.setProperty("--mx", "50%");
-        pane.style.setProperty("--my", "18%");
-      },
-      { passive: true }
-    );
+    nodes.forEach(function (node) {
+      var siblings = node.parentElement
+        ? Array.prototype.slice.call(node.parentElement.children)
+        : [];
+      var index = Math.max(0, Math.min(siblings.indexOf(node), 5));
+      node.style.setProperty("--i", String(index));
+      node.classList.add("reveal");
+      observer.observe(node);
+    });
   })();
 </script>
 </body>
