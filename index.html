@@ -11,6 +11,7 @@
 <script>
   (function () {
     try {
+      document.documentElement.classList.add("js");
       var stored = localStorage.getItem("synthwire.site-theme");
       var theme =
         stored === "light" || stored === "dark"
@@ -690,7 +691,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 2px 0;
+      min-height: 24px;
+      padding: 6px 0;
       color: color-mix(in srgb, var(--text) 82%, transparent);
       text-decoration: none;
       transition: color 0.18s ease;
@@ -1172,6 +1174,24 @@
     animation-delay: -18s;
   }
   .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee.is-paused .marquee__track { animation-play-state: paused; }
+  .marquee__pause {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    height: 100%;
+    min-width: 52px;
+    padding: 0 10px;
+    border: 0;
+    border-inline-start: 1px solid var(--line);
+    background: var(--page);
+    color: var(--muted);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .marquee__pause:hover { color: var(--text); }
   @keyframes hud-marquee { to { transform: translateX(-100%); } }
   @media (max-width: 899px) {
     .marquee { display: none; }
@@ -1408,7 +1428,7 @@
   .about__body,
   .closing__copy { animation: none; }
 
-  .reveal {
+  .js .reveal {
     opacity: 0;
     transform: translateY(12px);
     transition:
@@ -1482,10 +1502,10 @@
 <div class="shell">
   <aside class="margin-rail margin-rail--left" aria-label="Section index">
     <span class="margin-rail__label">Index</span>
-    <a href="#reader" data-rail="reader"><span class="margin-rail__num">01</span>Reader</a>
-    <a href="#catalog" data-rail="catalog"><span class="margin-rail__num">02</span>Catalog</a>
-    <a href="#about" data-rail="about"><span class="margin-rail__num">03</span>About</a>
-    <a href="#start" data-rail="start"><span class="margin-rail__num">04</span>Start</a>
+    <a href="#reader" data-rail="reader" tabindex="-1" class="is-current" aria-current="true"><span class="margin-rail__num">01</span>Reader</a>
+    <a href="#catalog" data-rail="catalog" tabindex="-1"><span class="margin-rail__num">02</span>Catalog</a>
+    <a href="#about" data-rail="about" tabindex="-1"><span class="margin-rail__num">03</span>About</a>
+    <a href="#start" data-rail="start" tabindex="-1"><span class="margin-rail__num">04</span>Start</a>
   </aside>
 
   <aside class="margin-rail margin-rail--right" aria-label="At a glance">
@@ -1493,11 +1513,11 @@
     <p class="margin-rail__stat">100+<span>publications</span></p>
     <p class="margin-rail__stat">20<span>categories</span></p>
     <p class="margin-rail__stat">Free<span>no ads, no paywall</span></p>
-    <a class="margin-rail__cta" href="https://synthwire.opzay.com/">Open app</a>
+    <a class="margin-rail__cta" href="https://synthwire.opzay.com/" tabindex="-1">Open app</a>
     <span class="margin-rail__label">Elsewhere</span>
-    <a href="https://github.com/overmydragon/synthwire-web">GitHub</a>
-    <a href="https://github.com/overmydragon/synthwire-web/releases">Releases</a>
-    <a href="https://synthwire.opzay.com/privacy">Privacy</a>
+    <a href="https://github.com/overmydragon/synthwire-web" tabindex="-1">GitHub</a>
+    <a href="https://github.com/overmydragon/synthwire-web/releases" tabindex="-1">Releases</a>
+    <a href="https://synthwire.opzay.com/privacy" tabindex="-1">Privacy</a>
   </aside>
 
   <header class="site-header">
@@ -1514,7 +1534,7 @@
       </nav>
 
       <div class="theme-control">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark. Switch to light theme" aria-pressed="true">Dark</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true">Dark</button>
       </div>
 
       <div class="header-action">
@@ -1523,8 +1543,9 @@
     </div>
   </header>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">SYNTHWIRE // EDITION 04.12.26 // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO PAYWALL // FREE // ANDROID + WEB // SYNTHWIRE // EDITION 04.12.26 // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO PAYWALL // FREE // ANDROID + WEB // </div>
+  <div class="marquee">
+    <div class="marquee__track" aria-hidden="true">SYNTHWIRE // EDITION 04.12.26 // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO PAYWALL // FREE // ANDROID + WEB // SYNTHWIRE // EDITION 04.12.26 // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO PAYWALL // FREE // ANDROID + WEB // </div>
+    <button class="marquee__pause" type="button" aria-label="Pause announcements">Pause</button>
   </div>
 
   <main id="main" tabindex="-1">
@@ -1766,7 +1787,6 @@
       var dark = root.dataset.theme !== "light";
       button.textContent = dark ? "Dark" : "Light";
       button.setAttribute("aria-pressed", String(dark));
-      button.setAttribute("aria-label", dark ? "Dark. Switch to light theme" : "Light. Switch to dark theme");
       if (meta) meta.setAttribute("content", dark ? "#050505" : "#F2F0EA");
     }
 
@@ -1857,7 +1877,10 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           links.forEach(function (link) {
-            link.classList.toggle("is-current", link.dataset.rail === entry.target.id);
+            var current = link.dataset.rail === entry.target.id;
+            link.classList.toggle("is-current", current);
+            if (current) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
           });
         });
       },
@@ -1865,6 +1888,17 @@
     );
     sections.forEach(function (section) {
       observer.observe(section);
+    });
+  })();
+
+  (function () {
+    var marquee = document.querySelector(".marquee");
+    var pauseButton = marquee ? marquee.querySelector(".marquee__pause") : null;
+    if (!marquee || !pauseButton) return;
+    pauseButton.addEventListener("click", function () {
+      var paused = marquee.classList.toggle("is-paused");
+      pauseButton.textContent = paused ? "Play" : "Pause";
+      pauseButton.setAttribute("aria-label", paused ? "Play announcements" : "Pause announcements");
     });
   })();
 
