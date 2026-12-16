@@ -1507,6 +1507,35 @@
   .edition {
     background: color-mix(in srgb, var(--page) 84%, transparent);
   }
+  .shelf__cell:hover,
+  .stat:hover,
+  .feature:hover,
+  .edition:hover {
+    background: color-mix(in srgb, var(--page) 92%, transparent);
+  }
+  .theme-control { gap: 8px; }
+  .motion-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  }
+  .motion-toggle:hover { border-color: var(--text); color: var(--text); }
+  .motion-toggle:active { transform: scale(0.96); }
+  .motion-toggle svg { width: 14px; height: 14px; display: block; }
+  .motion-toggle .icon-play { display: none; }
+  :root[data-motion="paused"] .motion-toggle .icon-pause { display: none; }
+  :root[data-motion="paused"] .motion-toggle .icon-play { display: block; }
+  @media (max-width: 420px) {
+    .motion-toggle { width: 32px; height: 32px; }
+  }
 </style>
 
 </head>
@@ -1552,6 +1581,10 @@
       </nav>
 
       <div class="theme-control">
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Pause background motion" title="Pause background motion">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4l13 8-13 8z"></path></svg>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true">Dark</button>
       </div>
 
@@ -1985,6 +2018,13 @@
     var reduce = window.matchMedia
       ? window.matchMedia("(prefers-reduced-motion: reduce)")
       : null;
+    var motionButton = document.getElementById("motion-toggle");
+    var motionPaused = false;
+    try {
+      motionPaused = window.localStorage.getItem("synthwire.site-motion") === "0";
+    } catch (error) {
+      /* storage unavailable */
+    }
 
     var PALETTES = {
       dark: {
@@ -2022,7 +2062,9 @@
       lastT = 11;
     var rafId = 0,
       running = false,
-      lastFrame = 0;
+      lastFrame = 0,
+      lastNow = 0,
+      maxScroll = 1;
     var themeName = root.dataset.theme === "light" ? "light" : "dark";
     var palette = PALETTES[themeName];
     var sprites = {};
@@ -2039,6 +2081,7 @@
       off.width = size;
       off.height = size;
       var oc = off.getContext("2d");
+      if (!oc) return off;
       var a = rgb[0] + "," + rgb[1] + "," + rgb[2] + ",";
       var g = oc.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
       g.addColorStop(0, "rgba(" + a + "0.95)");
@@ -2067,7 +2110,7 @@
       var coreThick = Math.max(16, H * ribbon.cthick);
       var blobW = Math.max(W * 0.34, 420);
       var coreW = Math.max(W * 0.22, 260);
-      var samples = 15;
+      var samples = 10;
       var pointerShiftX = (pointerEasedX - 0.5) * W * 0.05 * dir;
       var pointerShiftY = (pointerEasedY - 0.5) * H * 0.03 * dir;
       var scale = themeName === "light" ? 0.85 : 1;
@@ -2098,7 +2141,6 @@
       ctx.globalAlpha = 1;
       ctx.fillStyle = palette.base;
       ctx.fillRect(0, 0, W, H);
-      var maxScroll = Math.max(1, root.scrollHeight - H);
       var scrollPhase = Math.min(1, Math.max(0, scrollEased / maxScroll));
       for (var i = 0; i < RIBBONS.length; i++) drawRibbon(RIBBONS[i], t, scrollPhase);
       ctx.globalAlpha = 1;
@@ -2109,21 +2151,29 @@
       var nextW = Math.max(1, Math.round(rect.width));
       var nextH = Math.max(1, Math.round(rect.height));
       var nextDpr = Math.min(2, window.devicePixelRatio || 1);
+      var pixelArea = nextW * nextH * nextDpr * nextDpr;
+      if (pixelArea > 8e6) {
+        nextDpr = Math.max(1, Math.sqrt(8e6 / (nextW * nextH)));
+      }
       if (nextW === W && nextH === H && nextDpr === DPR && canvas.width) return;
       W = nextW;
       H = nextH;
       DPR = nextDpr;
+      maxScroll = Math.max(1, root.scrollHeight - H);
       canvas.width = Math.round(W * DPR);
       canvas.height = Math.round(H * DPR);
-      render(lastT);
+      if (!running) render(lastT);
     }
 
     function frame(now) {
       rafId = 0;
       if (!running) return;
+      if (!lastNow) lastNow = now;
+      var delta = (now - lastNow) / 1000;
+      lastNow = now;
       if (now - lastFrame >= 33) {
         lastFrame = now;
-        lastT = now / 1000 + 11;
+        lastT += Math.min(0.1, Math.max(0.001, delta));
         scrollEased += (scrollY - scrollEased) * 0.08;
         pointerEasedX += (pointerX - pointerEasedX) * 0.06;
         pointerEasedY += (pointerY - pointerEasedY) * 0.06;
@@ -2134,9 +2184,10 @@
 
     function start() {
       if (running || document.hidden) return;
-      if (reduce && reduce.matches) return;
+      if ((reduce && reduce.matches) || motionPaused) return;
       running = true;
       lastFrame = 0;
+      lastNow = 0;
       rafId = requestAnimationFrame(frame);
     }
 
@@ -2148,13 +2199,35 @@
       }
     }
 
+    function setMotionUi() {
+      root.dataset.motion = motionPaused ? "paused" : "on";
+      if (motionButton) {
+        var label = motionPaused ? "Play background motion" : "Pause background motion";
+        motionButton.setAttribute("aria-label", label);
+        motionButton.setAttribute("title", label);
+      }
+    }
+
     function syncMotion() {
-      if (reduce && reduce.matches) {
+      setMotionUi();
+      if ((reduce && reduce.matches) || motionPaused) {
         stop();
         render(lastT);
       } else {
         start();
       }
+    }
+
+    if (motionButton) {
+      motionButton.addEventListener("click", function () {
+        motionPaused = !motionPaused;
+        try {
+          window.localStorage.setItem("synthwire.site-motion", motionPaused ? "0" : "1");
+        } catch (error) {
+          /* storage unavailable */
+        }
+        syncMotion();
+      });
     }
 
     function applyTheme() {
@@ -2177,6 +2250,7 @@
       "scroll",
       function () {
         scrollY = window.scrollY || 0;
+        maxScroll = Math.max(1, root.scrollHeight - H);
       },
       { passive: true }
     );
@@ -2184,8 +2258,16 @@
       "pointermove",
       function (event) {
         if (event.pointerType === "touch") return;
-        pointerX = event.clientX / Math.max(1, window.innerWidth);
-        pointerY = event.clientY / Math.max(1, window.innerHeight);
+        pointerX = event.clientX / Math.max(1, W || window.innerWidth);
+        pointerY = event.clientY / Math.max(1, H || window.innerHeight);
+      },
+      { passive: true }
+    );
+    document.documentElement.addEventListener(
+      "pointerleave",
+      function () {
+        pointerX = 0.5;
+        pointerY = 0.5;
       },
       { passive: true }
     );
