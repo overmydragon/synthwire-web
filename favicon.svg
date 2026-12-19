@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ADBFF"/><stop offset="0.34" stop-color="#3A72FF"/><stop offset="0.72" stop-color="#1648E8"/><stop offset="1" stop-color="#0A1D8C"/></linearGradient>
+      <radialGradient id="bloom" cx="0.24" cy="0.14" r="0.74">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+        <stop offset="0.36" stop-color="#C2E9FF" stop-opacity="0.22"/>
+        <stop offset="1" stop-color="#2A5CFF" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.72"/>
+        <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.14"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      </linearGradient>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.55" stop-color="#020838" stop-opacity="0"/>
+        <stop offset="1" stop-color="#020838" stop-opacity="0.42"/>
+      </linearGradient>
+      <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.24"/>
+        <stop offset="0.55" stop-color="#BDE6FF" stop-opacity="0.08"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="glyph-shadow" x="-40%" y="-40%" width="180%" height="180%">
+        <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#020838" flood-opacity="0.38"/>
+      </filter>
+    </defs>
+    <rect width="512" height="512" rx="116" fill="url(#tile)"/>
+    <rect width="512" height="512" rx="116" fill="url(#bloom)"/>
+    <rect width="512" height="512" rx="116" fill="url(#shade)"/>
+    <circle cx="256" cy="256" r="176" fill="url(#halo)"/>
+    <rect width="512" height="512" rx="116" fill="none" stroke="url(#rim)" stroke-width="4" transform="translate(4 4) scale(0.984375)"/>
+    <g filter="url(#glyph-shadow)"><g transform="translate(256 256) scale(11) translate(-16 -16)" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="16" cy="16" rx="14" ry="7.5" transform="rotate(-28 16 16)" stroke-width="1.5" opacity="0.58"/>
+    <path d="M16 4.6 25.8 16 16 27.4 6.2 16Z" stroke-width="2.1"/>
+    <circle cx="16" cy="16" r="2.5" fill="#FFFFFF" stroke="none"/>
+  </g></g>
+  </svg>

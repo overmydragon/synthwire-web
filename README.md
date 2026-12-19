@@ -1,38 +1,53 @@
 # Synthwire web assets (GitHub Pages)
 
 Public, permanent hosting for the Synthwire catalogue data endpoint used by the
-Android app and the web client.
+Android app and the web client, plus the single-file marketing site.
 
 | File | Purpose |
 |---|---|
 | `synthwire.json` | Catalog data: newsletters, categories, and recent issue text (main content, capped). Read by the app with cache-busting. |
-| `index.html` | Editorial navy and lime landing page: Archivo display type, a 1px drafting grid, ruled shelf and feature bands, a real edition preview, a signal-line field, Android APK download and links to the live web app. No paid tiers, no ads. |
-| `fonts/` | Self-hosted Archivo variable font (OFL 1.1), so typography does not depend on third-party font services. |
+| `index.html` | Single-file landing page in the Soft-future Cobalt design: portal-sky hero, reading shelf, stats, feature cards, edition preview, Android APK download and links to the live web app. No paid tiers, no ads. |
+| `fonts/` | Self-hosted variable fonts (SIL OFL 1.1): Archivo, Inter, JetBrains Mono, Playfair Display. No third-party font services. |
 | `icons/` + `ICONS.md` | Custom 24px feature icons and their construction rules. |
+| `brand/` + favicons | White signal-orbit diamond glyph on a cobalt gradient tile. |
 
 Live site: <https://overmydragon.github.io/synthwire-web/>
 
 ## Related
 
 - Android app: <https://github.com/overmydragon/synthwire-android/releases>
-- Web app / platform: <https://app.opzay.com>
-- Legacy reader: <https://synthwire.opzay.com>
+- Web app / platform: <https://synthwire.opzay.com/>
+- Platform repository: <https://github.com/overmydragon/synthwire-web>
 
 The JSON is generated from the Synthwire site database; newsletter HTML is sanitized and
 capped before publication. No account data, emails, passwords or recovery codes are ever
 included.
 
+## Design notes — Soft-future Cobalt
 
-## Design notes
-
-- Palette: deep navy `#0B1119`, ink `#E6EDF5`, muted 64%, one lime `#B6FF4A` signal; light theme warm paper `#F3F1EC` with ink `#1F1E1C` and olive `#4E6A00`. Lime is for primary actions, active states and small data marks.
-- Type: Archivo only, 400/500/600/700; display 72px max, title 38, body 18, micro 12. No mono or serif cuts.
-- Spacing: layout spacing runs on a 4/8 scale (4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160). The 1px hairlines and the 2px icon nudge are deliberate exceptions.
-- Surfaces: a fixed library photograph under a navy scrim, with glass panels at 75% page colour, 24px blur and 24px radius; cards use a 4% ink fill with 8px blur and 1px lime-tinted hairlines. The app dock is a floating 28px glass pill.
-- Themes: Light/Dark toggle in the header, System preference on first load, saved in `synthwire.site-theme`.
-- Motion: the status marquee runs 42s linear, hero copy rises in 0.6s, cells stagger in 0.5s, hover colour runs 0.22s and press feedback is 150ms. The reading shelf is a snap-scrolling carousel below 900px that can be dragged with a mouse or swiped on touch. Theme switching is instant. Reduced-motion stops the marquee and entrance motion.
-- Interaction: every control is at least 44px tall on touch, and one lime action leads the page.
-- Layout: 1152px frame, fixed side rails at 1440 and wider (section index left, catalog stats and links right), card bands in three columns at 900, a 2+1 tablet grid, and a four-column footer.
-- Micro text: every primary action, shelf entry, feature, stat, edition and footer group carries a short supporting line.
-- Art: one library photograph, self-hosted and scrimmed; no generated contour scene. The wordmark, the marquee and the 24px icons are the only other marks.
-- Icons: 2px strokes, square caps and joins, 2px outer radii, one tone and a 3x3 signal square. See `ICONS.md`.
+- Palette: Cobalt Night `#050B3F` page, `#0A1670`/`#12229A` surfaces, ink `#F2F6FF`, muted
+  `rgba(226,236,255,.76)`, sky accent `#5CC8FF`; Daylight Sky light theme `#EDF4FF` page,
+  `#F8FBFF`/`#D9E7FF` surfaces, ink `#07124D`, cobalt accent `#1648E8`. Primary buttons use
+  the ice gradient on dark and cobalt gradient on light.
+- Type: Archivo display/UI (600–700, −0.03 to −0.04em), Inter body, JetBrains Mono
+  micro/eyebrows/metadata, Playfair Display for the edition quote. All fonts map to local
+  `/fonts/*.woff2`; no external requests.
+- Material: chrome-rimmed glass panels with a 1px specular top edge, cool inner edge and
+  20px blur at 150% saturation. Panels 24–28px radius, cards 20–24px, controls 14px, chips
+  capsule. The elliptical portal, lens bloom and flares appear only in the hero.
+- Motion: the fixed cobalt-fluid canvas drifts cobalt → ice → silver bands slowly; the portal
+  clouds and bloom breathe on long alternating cycles. The header Motion toggle
+  (`synthwire.site-motion`) and `prefers-reduced-motion` pause canvas and CSS motion; the
+  document visibility API pauses the canvas off-tab, DPR is capped by an 8MP budget, and the
+  marquee has its own Pause control.
+- Themes: Dark/Light toggle in the header, System preference on first load, saved in
+  `synthwire.site-theme`; `theme-color` follows the page colour.
+- Layout: 1140px frame at desktop, fixed section-index and at-a-glance rails at 1560px and
+  wider, a 3-column shelf/feature grid that collapses to a single column on phones, a 2×2
+  stats grid at tablet and stacked stats on phones, and a 4-column footer. No horizontal
+  overflow at 390/768/1440.
+- Accessibility: skip link, semantic sections, visible `:focus-visible` rings, 44–48px touch
+  targets, AA-checked text pairs in both themes, reduced-motion overrides, and no
+  scroll-jacking.
+- Art: hero portal built from CSS/SVG only (no raster hero image); brand tile PNG/SVG is
+  self-hosted. The closing panel uses the orbit-diamond mark as its only ornament.
