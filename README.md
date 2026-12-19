@@ -27,19 +27,20 @@ included.
 
 - Palette: Cobalt Night `#050B3F` page, `#0A1670`/`#12229A` surfaces, ink `#F2F6FF`, muted
   `rgba(226,236,255,.76)`, sky accent `#5CC8FF`; Daylight Sky light theme `#EDF4FF` page,
-  `#F8FBFF`/`#D9E7FF` surfaces, ink `#07124D`, cobalt accent `#1648E8`. Primary buttons use
-  the ice gradient on dark and cobalt gradient on light.
+  `#F8FBFF`/`#D9E7FF` surfaces, ink `#07124D`, cobalt accent `#1648E8` with `#0F37C4` for
+  accent text over the fluid field. Primary buttons use the ice gradient on dark and cobalt
+  gradient on light.
 - Type: Archivo display/UI (600–700, −0.03 to −0.04em), Inter body, JetBrains Mono
   micro/eyebrows/metadata, Playfair Display for the edition quote. All fonts map to local
   `/fonts/*.woff2`; no external requests.
 - Material: chrome-rimmed glass panels with a 1px specular top edge, cool inner edge and
   20px blur at 150% saturation. Panels 24–28px radius, cards 20–24px, controls 14px, chips
   capsule. The elliptical portal, lens bloom and flares appear only in the hero.
-- Motion: the fixed cobalt-fluid canvas drifts cobalt → ice → silver bands slowly; the portal
-  clouds and bloom breathe on long alternating cycles. The header Motion toggle
-  (`synthwire.site-motion`) and `prefers-reduced-motion` pause canvas and CSS motion; the
-  document visibility API pauses the canvas off-tab, DPR is capped by an 8MP budget, and the
-  marquee has its own Pause control.
+- Motion: the fixed cobalt-fluid canvas drifts cobalt → ice → silver bands slowly at a clearly
+  visible opacity in both themes; the portal clouds and bloom breathe on long alternating
+  cycles with wider drift. The header Motion toggle (`synthwire.site-motion`) and
+  `prefers-reduced-motion` pause canvas and CSS motion; the document visibility API pauses the
+  canvas off-tab, DPR is capped by an 8MP budget, and the marquee has its own Pause control.
 - Themes: Dark/Light toggle in the header, System preference on first load, saved in
   `synthwire.site-theme`; `theme-color` follows the page colour.
 - Layout: 1140px frame at desktop, fixed section-index and at-a-glance rails at 1560px and

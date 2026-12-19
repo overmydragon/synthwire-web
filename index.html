@@ -142,7 +142,7 @@
     --ink-2: #1E2F6B;
     --muted: #3D4E88;
     --accent: #1648E8;
-    --accent-2: #1648E8;
+    --accent-2: #0F37C4;
     --accent-ink: #FFFFFF;
     --border: rgba(22, 72, 232, 0.16);
     --border-strong: rgba(22, 72, 232, 0.32);
@@ -476,7 +476,7 @@
   .portal .cloud {
     position: absolute; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.45) 55%, transparent 80%);
-    filter: blur(5px);
+    filter: blur(4px);
     animation: cloud-drift 28s ease-in-out infinite alternate;
   }
   .portal .c1 { width: 42%; height: 36%; left: 6%; top: 22%; }
@@ -484,8 +484,8 @@
   .portal .c3 { width: 48%; height: 38%; left: 48%; top: 32%; opacity: 0.8; animation-duration: 31s; }
   .portal .c4 { width: 30%; height: 24%; left: 18%; top: 48%; opacity: 0.65; animation-duration: 38s; animation-direction: alternate-reverse; }
   @keyframes cloud-drift {
-    from { transform: translate3d(-1.5%, 0, 0) scale(1); }
-    to { transform: translate3d(2.5%, -2%, 0) scale(1.04); }
+    from { transform: translate3d(-2.5%, 1%, 0) scale(1); }
+    to { transform: translate3d(4%, -3.5%, 0) scale(1.08); }
   }
   .portal .walker-glow {
     position: absolute; left: 43%; bottom: -4%; width: 24%; height: 30%; z-index: 0;
@@ -522,8 +522,8 @@
     animation: bloom-breathe 9s ease-in-out infinite alternate;
   }
   @keyframes bloom-breathe {
-    from { opacity: 0.84; transform: scale(0.97); }
-    to { opacity: 1; transform: scale(1.035); }
+    from { opacity: 0.72; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1.08); }
   }
   .flare {
     position: absolute; left: 6%; right: -8%; top: 39.4%; height: 2px; z-index: 4;
@@ -1296,31 +1296,31 @@
     var PALETTES = {
       dark: {
         base: "#050B3F",
-        cobalt: [42, 92, 255],
-        azure: [26, 64, 205],
-        ice: [92, 200, 255],
-        silver: [196, 216, 250],
-        deep: [14, 38, 150],
-        midnight: [8, 20, 80],
+        cobalt: [64, 138, 255],
+        azure: [42, 104, 240],
+        ice: [120, 208, 255],
+        silver: [204, 220, 248],
+        deep: [26, 66, 190],
+        midnight: [18, 46, 148],
       },
       light: {
         base: "#EDF4FF",
-        cobalt: [84, 128, 255],
-        azure: [40, 86, 240],
-        ice: [120, 205, 255],
-        silver: [160, 186, 236],
-        deep: [30, 66, 196],
-        midnight: [120, 150, 230],
+        cobalt: [54, 101, 255],
+        azure: [52, 96, 235],
+        ice: [101, 203, 255],
+        silver: [144, 173, 233],
+        deep: [59, 87, 192],
+        midnight: [95, 136, 239],
       },
     };
 
     var RIBBONS = [
-      { color: "cobalt", y: 0.14, amp: 0.075, freq: 0.72, speed: 0.105, drift: 0.04, dspeed: 0.06, thick: 0.32, alpha: 0.055, core: "ice", cthick: 0.03, calpha: 0.05, dir: 1, phase: 0.6 },
-      { color: "azure", y: 0.29, amp: 0.09, freq: 0.6, speed: 0.13, drift: 0.05, dspeed: 0.05, thick: 0.24, alpha: 0.04, core: "ice", cthick: 0.025, calpha: 0.055, dir: -1, phase: 2.3 },
-      { color: "deep", y: 0.47, amp: 0.1, freq: 0.68, speed: 0.1, drift: 0.06, dspeed: 0.05, thick: 0.34, alpha: 0.06, core: "silver", cthick: 0.028, calpha: 0.045, dir: 1, phase: 4.1 },
-      { color: "silver", y: 0.63, amp: 0.08, freq: 0.76, speed: 0.12, drift: 0.05, dspeed: 0.06, thick: 0.22, alpha: 0.03, core: "silver", cthick: 0.026, calpha: 0.04, dir: -1, phase: 1.2 },
-      { color: "cobalt", y: 0.79, amp: 0.09, freq: 0.64, speed: 0.11, drift: 0.05, dspeed: 0.05, thick: 0.32, alpha: 0.055, core: "ice", cthick: 0.024, calpha: 0.045, dir: 1, phase: 5.4 },
-      { color: "midnight", y: 0.92, amp: 0.07, freq: 0.8, speed: 0.09, drift: 0.04, dspeed: 0.04, thick: 0.36, alpha: 0.09, core: "azure", cthick: 0.028, calpha: 0.045, dir: -1, phase: 3.3 },
+      { color: "cobalt", y: 0.14, amp: 0.075, freq: 0.72, speed: 0.105, drift: 0.04, dspeed: 0.06, thick: 0.34, alpha: 0.1, core: "ice", cthick: 0.032, calpha: 0.09, dir: 1, phase: 0.6 },
+      { color: "azure", y: 0.29, amp: 0.09, freq: 0.6, speed: 0.13, drift: 0.05, dspeed: 0.05, thick: 0.27, alpha: 0.08, core: "ice", cthick: 0.028, calpha: 0.1, dir: -1, phase: 2.3 },
+      { color: "deep", y: 0.47, amp: 0.1, freq: 0.68, speed: 0.1, drift: 0.06, dspeed: 0.05, thick: 0.36, alpha: 0.11, core: "silver", cthick: 0.032, calpha: 0.085, dir: 1, phase: 4.1 },
+      { color: "silver", y: 0.63, amp: 0.08, freq: 0.76, speed: 0.12, drift: 0.05, dspeed: 0.06, thick: 0.24, alpha: 0.065, core: "silver", cthick: 0.03, calpha: 0.08, dir: -1, phase: 1.2 },
+      { color: "cobalt", y: 0.79, amp: 0.09, freq: 0.64, speed: 0.11, drift: 0.05, dspeed: 0.05, thick: 0.34, alpha: 0.1, core: "ice", cthick: 0.028, calpha: 0.08, dir: 1, phase: 5.4 },
+      { color: "midnight", y: 0.92, amp: 0.07, freq: 0.8, speed: 0.09, drift: 0.04, dspeed: 0.04, thick: 0.38, alpha: 0.15, core: "azure", cthick: 0.032, calpha: 0.085, dir: -1, phase: 3.3 },
     ];
 
     function setMotionUi() {
@@ -1393,7 +1393,7 @@
       var samples = 10;
       var pointerShiftX = (pointerEasedX - 0.5) * W * 0.05 * dir;
       var pointerShiftY = (pointerEasedY - 0.5) * H * 0.03 * dir;
-      var scale = themeName === "light" ? 1.28 : 1;
+      var scale = themeName === "light" ? 1.45 : 1.1;
       for (var s = 0; s < samples; s++) {
         var nx = (s / (samples - 1)) * 1.3 - 0.15;
         var px = nx * W + pointerShiftX;
