@@ -6,7 +6,7 @@ Android app and the web client, plus the single-file marketing site.
 | File | Purpose |
 |---|---|
 | `synthwire.json` | Catalog data: newsletters, categories, and recent issue text (main content, capped). Read by the app with cache-busting. |
-| `index.html` | Single-file landing page in the Soft-future Cobalt design: portal-sky hero, reading shelf, stats, feature cards, edition preview, Android APK download and links to the live web app. No paid tiers, no ads. |
+| `index.html` | Single-file landing page in the Soft-future Cobalt design: portal-sky hero, reading shelf, stats, feature cards, edition preview, Windows desktop installer + Android APK downloads and links to the live web app. No paid tiers, no ads. |
 | `fonts/` | Self-hosted variable fonts (SIL OFL 1.1): Archivo, Inter, JetBrains Mono, Playfair Display. No third-party font services. |
 | `icons/` + `ICONS.md` | Custom 24px feature icons and their construction rules. |
 | `brand/` + favicons | White signal-orbit diamond glyph on a cobalt gradient tile. |
@@ -16,6 +16,7 @@ Live site: <https://overmydragon.github.io/synthwire-web/>
 ## Related
 
 - Android app: <https://github.com/overmydragon/synthwire-android/releases>
+- Windows desktop app (Tauri 2 + Rust): `/releases/latest/download/Synthwire-Windows-x64-setup.exe` from the public release repo
 - Web app / platform: <https://synthwire.opzay.com/>
 - Platform repository: <https://github.com/overmydragon/synthwire-web>
 

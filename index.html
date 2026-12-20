@@ -436,6 +436,13 @@
   .actions { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: flex-start; }
   .action { display: flex; flex-direction: column; gap: 8px; }
   .action .micro { color: var(--hero-muted); font-size: 12px; opacity: 0.86; }
+  .hero .actions, .closing .actions { gap: 12px 10px; }
+  .hero .action .btn, .closing .action .btn { padding-inline: 1rem; font-size: 0.88rem; }
+  .hero .action .micro, .closing .action .micro { font-size: 11.5px; }
+  .hero__alt { margin: 12px 0 0; font-size: 0.84rem; line-height: 1.5; color: var(--hero-muted); }
+  .hero__alt a { color: var(--hero-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--hero-ink) 45%, transparent); }
+  .hero__alt a:hover { color: var(--accent-2); }
+  html[data-theme="light"] .hero__alt a:hover { color: var(--accent); }
   .hero .btn:not(.btn--primary) {
     color: var(--hero-ink);
     background: color-mix(in srgb, var(--page) 26%, rgba(255, 255, 255, 0.12));
@@ -901,7 +908,7 @@
   </header>
 
   <div class="marquee">
-    <div class="marquee__track" aria-hidden="true">SYNTHWIRE // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO TRACKERS // FREE FOREVER // ANDROID + WEB // SYNTHWIRE // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO TRACKERS // FREE FOREVER // ANDROID + WEB // </div>
+    <div class="marquee__track" aria-hidden="true">SYNTHWIRE // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO TRACKERS // FREE FOREVER // ANDROID + WINDOWS + WEB // SYNTHWIRE // 100+ PUBLICATIONS // 20 CATEGORIES // NO ADS // NO TRACKERS // FREE FOREVER // ANDROID + WINDOWS + WEB // </div>
     <button class="marquee__pause" type="button" aria-label="Pause announcements">Pause</button>
   </div>
 
@@ -928,10 +935,13 @@
               <span class="micro">Free in the browser. No account needed.</span>
             </div>
             <div class="action">
-              <a class="btn" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Download for Android</a>
-              <span class="micro">Android 8 or newer. 16.3 MiB.</span>
+              <a class="btn" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/Synthwire-Windows-x64-setup.exe">Download for Windows</a>
+              <span class="micro">Windows 10/11. 7.1 MiB.</span>
             </div>
           </div>
+          <p class="hero__alt">
+            <a href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Also for Android: download the APK (16.3 MiB) &rarr;</a>
+          </p>
           <p class="hero__trust">100+ newsletters &middot; 20 categories &middot; 0 trackers</p>
         </div>
 
@@ -1105,14 +1115,18 @@
         <div class="closing__inner">
           <div class="closing__copy">
             <h2 id="closing-title">Start reading<span class="period">.</span></h2>
-            <p class="lede">Free in the browser. No account, no ads, no tracking. Take the Android app with you when you leave the desk.</p>
+            <p class="lede">Free in the browser. No account, no ads, no tracking. Take the native Windows or Android app with you when you leave the desk.</p>
             <div class="actions">
               <div class="action">
                 <a class="btn btn--primary" href="https://synthwire.opzay.com/">Open Synthwire</a>
                 <span class="micro">Free web reader</span>
               </div>
               <div class="action">
-                <a class="btn" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Download APK</a>
+                <a class="btn" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/Synthwire-Windows-x64-setup.exe">Download for Windows</a>
+                <span class="micro">Windows 10/11. 7.1 MiB.</span>
+              </div>
+              <div class="action">
+                <a class="btn" href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Android APK</a>
                 <span class="micro">Android 8 or newer. 16.3 MiB.</span>
               </div>
             </div>
@@ -1156,6 +1170,7 @@
         <span class="label">Product</span>
         <div class="footer__links">
           <a href="https://synthwire.opzay.com/">Open app</a>
+          <a href="https://github.com/overmydragon/synthwire-web/releases/latest/download/Synthwire-Windows-x64-setup.exe">Download for Windows</a>
           <a href="https://github.com/overmydragon/synthwire-web/releases/latest/download/app-universal-release.apk">Download APK</a>
           <a href="https://synthwire.opzay.com/privacy">Privacy</a>
         </div>
