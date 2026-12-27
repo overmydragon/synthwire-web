@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050B3F">
+<meta name="color-scheme" content="dark">
+<title>Privacy Policy | Synthwire</title>
+<meta name="description" content="Synthwire Privacy Policy: what the free newsletter reader stores, why, and the choices you have. No ads, no trackers, no email required.">
+<link rel="canonical" href="https://overmydragon.github.io/synthwire-web/privacy.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synthwire">
+<meta property="og:title" content="Privacy Policy | Synthwire">
+<meta property="og:description" content="Synthwire Privacy Policy: what the free newsletter reader stores, why, and the choices you have. No ads, no trackers, no email required.">
+<meta property="og:url" content="https://overmydragon.github.io/synthwire-web/privacy.html">
+<meta property="og:image" content="https://overmydragon.github.io/synthwire-web/og-image.jpg">
+<style>
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/archivo-var.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-var.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrainsmono-var.woff2") format("woff2"); }
+  :root {
+    --page: #050B3F; --ink: #F2F6FF; --ink-2: #DCE8FF; --muted: rgba(226, 236, 255, 0.76);
+    --accent: #5CC8FF; --accent-2: #8FD6FF; --border: rgba(170, 210, 255, 0.22);
+    --glass: linear-gradient(155deg, rgba(38, 68, 210, 0.52), rgba(7, 16, 98, 0.68));
+    --edge: rgba(255, 255, 255, 0.36);
+    --display: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    background:
+      radial-gradient(70% 44% at 80% 0%, rgba(92, 200, 255, 0.20), transparent 62%),
+      radial-gradient(60% 42% at 8% 4%, rgba(42, 92, 255, 0.34), transparent 60%),
+      linear-gradient(180deg, #040C4F 0%, #071E86 46%, #050B3F 100%);
+    background-attachment: fixed; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-2); text-underline-offset: 3px; }
+  a:hover { color: #ffffff; }
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 10; padding: 10px 14px; border-radius: 0 0 12px 12px; background: #0A1670; color: var(--ink); border: 1px solid var(--border); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; }
+  .skip:focus { top: 0; }
+  .wrap { width: min(880px, 100% - 2 * clamp(16px, 4vw, 40px)); margin-inline: auto; }
+  header.bar { padding: 18px 0 6px; }
+  .bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; font-size: 1rem; }
+  .brand img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 6px 16px -8px rgba(42, 92, 255, 0.85); }
+  .brand span { color: var(--accent-2); }
+  nav.top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .88rem; }
+  nav.top a { color: var(--muted); text-decoration: none; padding: 6px 0; }
+  nav.top a:hover, nav.top a[aria-current="page"] { color: var(--ink); }
+  .doc {
+    margin: 18px 0 44px; padding: clamp(22px, 4.5vw, 48px); border-radius: 26px;
+    border: 1px solid var(--border); background: var(--glass);
+    box-shadow: inset 0 1px 0 var(--edge), 0 28px 60px -32px rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  }
+  .doc h1 { margin: 0 0 14px; font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 4.6vw, 2.7rem); letter-spacing: -0.035em; line-height: 1.06; color: var(--ink); }
+  .doc h2 { margin: 2.2rem 0 .65rem; font-family: var(--display); font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: -0.025em; line-height: 1.2; color: var(--ink); padding-top: 1.1rem; border-top: 1px solid var(--border); }
+  .doc h3 { margin: 1.5rem 0 .45rem; font-family: var(--display); font-weight: 600; font-size: 1.08rem; letter-spacing: -0.015em; color: var(--ink); }
+  .doc h4 { margin: 1.2rem 0 .35rem; font-family: var(--display); font-weight: 600; font-size: 1rem; color: var(--ink); }
+  .doc p { margin: .72rem 0; color: var(--ink-2); }
+  .doc .legal-meta { color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .doc ul, .doc ol { margin: .75rem 0; padding-left: 1.35rem; color: var(--ink-2); }
+  .doc li { margin: .4rem 0; padding-left: .2rem; }
+  .doc li::marker { color: var(--accent); }
+  .doc strong { color: var(--ink); font-weight: 600; }
+  .doc code { font-family: var(--mono); font-size: .86em; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); border-radius: 6px; padding: .1em .35em; color: var(--ink); }
+  .doc blockquote { margin: 1rem 0; padding: .8rem 1rem; border-left: 2px solid var(--accent); border-radius: 0 12px 12px 0; background: rgba(92, 200, 255, 0.08); color: var(--ink-2); }
+  .doc hr { border: 0; border-top: 1px solid var(--border); margin: 1.8rem 0 1rem; }
+  .doc table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; display: block; overflow-x: auto; }
+  .doc th, .doc td { border: 1px solid var(--border); padding: .55rem .65rem; text-align: left; vertical-align: top; color: var(--ink-2); }
+  .doc th { background: rgba(92, 200, 255, 0.1); color: var(--ink); font-weight: 600; }
+  .doc a { overflow-wrap: anywhere; }
+  footer.legal-foot { padding: 0 0 42px; color: var(--muted); font-size: .85rem; }
+  .legal-foot__inner { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; align-items: center; }
+  .legal-foot nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  .legal-foot a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+  .legal-foot a:hover { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar__inner">
+    <a class="brand" href="./" aria-label="Synthwire home">
+      <img src="brand/logo-cobalt.png" alt="" width="30" height="30">
+      <span style="color: var(--ink)">Synthwire<i style="font-style:normal;color:var(--accent-2)">.</i></span>
+    </a>
+    <nav class="top" aria-label="Primary">
+      <a href="./">Home</a>
+      <a href="./#catalog">Catalog</a>
+      <a href="./#start">Download</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="doc">
+<h1>Synthwire Privacy Policy</h1>
+<p><strong>Version:</strong> 2026-11-08 · <strong>Effective date:</strong> 8 November 2026 · <strong>Applies to:</strong> the Synthwire service, website, and native applications</p>
+<h2>1. Who we are and what this policy covers</h2>
+<p>Synthwire (&quot;Synthwire&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;) operates a private reading and library service for newsletters and articles: a catalog and article reader, bookmarks, highlights, notes, tags, nested folders, article snapshots, read-only shared collections, reading history, in-app search, exports, and a weekly in-app digest. The Service is entirely free and has no paid membership. This policy explains what information the service processes, why, where it is stored, how long we keep it, and the choices and rights you have.</p>
+<p>We designed Synthwire around data minimisation. There is no email address, no phone number, no name, and no username in the product. You sign in with a passkey (WebAuthn) stored on your own device, and you recover your account with recovery codes that only you hold. This policy is written to describe that architecture honestly: we do not claim to collect &quot;zero data&quot;, because a working account necessarily involves some records. We do claim that every record below has a specific, stated purpose and that we do not maintain advertising, profiling, or cross-site tracking data.</p>
+<p>This policy covers the hosted service at synthwire.opzay.com, the legacy hostname app.opzay.com during the transition described in Section 15, and our web and native clients. It does not cover third-party websites you bookmark or read; their own privacy practices apply to them.</p>
+<h2>2. Our commitment to data minimisation</h2>
+<p>Our commitments, in plain language:</p>
+<ul>
+<li>We do not ask for, and do not store, your name, email address, phone number, postal address, or a username you choose.</li>
+<li>We do not use advertising networks, advertising identifiers, tracking pixels, or cross-site trackers, and we do not sell or share personal information for advertising.</li>
+<li>We do not run third-party analytics that build a profile of you across other sites.</li>
+<li>We do not use your reading activity to target advertising, because there is no advertising.</li>
+<li>We do not send marketing email, because we do not collect an email address. Notifications are in-app only.</li>
+<li>We do not collect payment details at all: the Service is free and we do not process payments.</li>
+<li>Where a record is optional, refusing it does not prevent you from using the free service, except where the record is technically inseparable from the feature you asked for (for example, a Discord role requires a Discord account link).</li>
+</ul>
+<p>Because we cannot verify an identity we never collect, our recovery model is deliberately narrow: possession of a passkey or a recovery code is the only proof of account control. Section 6 explains the consequences.</p>
+<h2>3. Information we store</h2>
+<h3>3.1 Account and passkey records</h3>
+<p>When you create an account, we generate an opaque <code>user_handle</code> consisting of 32 random bytes encoded as base64url. It is not derived from any personal attribute and is not a username. For each passkey you register we store the credential identifier, the public key (a COSE-encoded public key, useless without the private key that stays on your device), the signature counter, the transports reported by your authenticator, and a creation timestamp.</p>
+<h3>3.2 Recovery code hashes</h3>
+<p>We generate eight recovery codes, each 96 bits of entropy, and store only Argon2id hashes of them (19 MiB memory, two iterations, one lane, 32-byte output). The plaintext codes are shown to you exactly once, at the moment your account is created or regenerated, and are never written to our database, logs, or backups. Each code is single-use: once redeemed it is marked as used. A used or unused code cannot be reconstructed from the hash.</p>
+<h3>3.3 Account state and preferences</h3>
+<p>We store the state needed to operate your account: whether account setup is complete, whether a disclaimer has been acknowledged together with its version, the timestamp and version of your acceptance of these policies, whether an age check was satisfied and its outcome, and account creation and update timestamps. If you provide a date of birth for the age check, it is validated and immediately discarded; only the resulting boolean is retained.</p>
+<h3>3.4 Library content you create</h3>
+<p>Your bookmarks (URL and title) plus highlights (selected text, optional note, color, and the short text anchors used to re-locate them in an article), snapshots (the extracted main text of an article you asked us to save), tags, folders, reading history entries, collections (names and shareable identifiers), support thread messages, and in-app notifications. This content belongs to you; it exists to provide the features you asked for and is not used for advertising or profiling.</p>
+<h3>3.5 Subscription records</h3>
+<p>Because the Service is free, we do not process payments and we do not store payment data, card numbers, security codes, or bank details. Legacy records from the former paid membership programme (consent timestamps, opaque billing identifiers, and subscription event records that exclude payment data) are retained only as required by tax and accounting law.</p>
+<h3>3.6 Discord link</h3>
+<p>If you connect Discord (optional), we receive your Discord user identifier and the guild in which a role grant is attempted, and we store the identifier, guild identifier, link timestamp, and the role-grant time. The OAuth access token is discarded immediately after the identify step; we do not read your messages, servers, or profile beyond the identifier needed for role assignment.</p>
+<h3>3.7 Server logs</h3>
+<p>Our application writes request logs containing the HTTP method, path, response status, duration, a request identifier, and a truncated IP address (for IPv4 the last octet is zeroed; for IPv6 the address is reduced to a /64 prefix). We do not log cookies, request bodies, recovery codes, or user handles. Logs are retained for between 30 and 90 days, then deleted.</p>
+<h3>3.8 Support</h3>
+<p>Support threads contain the messages you write and our replies, plus timestamps and a priority flag. Do not paste recovery codes, passkey details, or payment information into support messages; we will never ask for them.</p>
+<h2>4. What we do not collect</h2>
+<p>We do not collect or hold: your name, email address, phone number, postal address, social security or tax identifier, chosen username, password (there is no password), advertising identifiers, precise geolocation, contact lists, calendar data, health data, biometric templates (a passkey&#39;s biometric check happens locally on your device; we receive only a signature), or data about your visits to other websites. We do not purchase data about you from brokers, and we do not infer sensitive characteristics.</p>
+<h2>5. Why we process this information</h2>
+<ul>
+<li>To create and secure your account, verify your passkey, and let you recover access (account records, passkey records, recovery hashes).</li>
+<li>To provide the free reading service: catalog and articles, bookmarks, highlights, snapshots, shared collections, search, exports, reading history, and the weekly digest, plus notifications.</li>
+<li>To operate optional integrations you choose to connect (for example Discord role assignment): the linked identifier, link timestamp, and role-grant time.</li>
+<li>To keep the service secure and available: rate limiting, abuse prevention, error diagnosis, and logs.</li>
+<li>To meet legal obligations: consent records, tax and accounting records, fraud and chargeback defence.</li>
+<li>To respond to you when you contact support.</li>
+</ul>
+<p>We do not process your library content for advertising, and we do not use it to train advertising models. If we ever introduce machine features that read your content (for example, summarisation), we will describe them here and make them opt-in before they launch.</p>
+<h2>6. ⚠️ Important: Save Your Recovery Codes</h2>
+<p>The following disclosure is shown verbatim and must be acknowledged, unchecked by default, before your account can be activated:</p>
+<blockquote>⚠️ Important: Save Your Recovery Codes. Synthwire does not collect your email address, phone number, or username. Because of this privacy-by-design choice, we have no way to contact you and no way to verify your identity. Your recovery codes are the only way to recover your account if you lose access to your passkey device. By continuing, you acknowledge and agree that: (1) You are solely responsible for storing your recovery codes in a safe place. (2) Recovery codes are mandatory. Your account cannot be created or activated without them. (3) Each recovery code can be used only once. (4) Synthwire cannot recover your account if you lose both your passkey device and your recovery codes. (5) Synthwire will never ask you for your recovery codes by email, phone, chat, or any other channel. (6) You should treat your recovery codes like passwords.</blockquote>
+<p>Synthwire has no email address and no password reset. Your passkey and your recovery codes are the only ways back into your account. Before you finish signing up, read and understand all six points below:</p>
+<ol>
+<li><strong>Your recovery codes are the only account recovery path.</strong> There is no email reset, no SMS reset, and no customer-support override. If you lose every passkey on every device and lose your recovery codes, no one — including us — can restore your account.</li>
+<li><strong>You receive eight codes, shown exactly once.</strong> We display them a single time at sign-up or regeneration. We store only Argon2id hashes, so we cannot re-display, re-issue, or read your original codes. If you did not save them, you must regenerate a new set from inside a recovery session before you lose access.</li>
+<li><strong>Each code works once, and only once.</strong> A redeemed code is marked used and cannot be reused. Do not share codes with anyone; anyone holding a code can take over your account, and we have no way to verify who you are beyond the code itself.</li>
+<li><strong>Store them somewhere that survives this device.</strong> Save them in a password manager, print them on paper, or both. Do not keep them only in the browser profile or on the device you read with, because loss or theft of that device is exactly when you will need them.</li>
+<li><strong>A recovery session is temporary.</strong> Redeeming a code opens a ten-minute recovery session. Inside it you can register a new passkey and, if you wish, regenerate a fresh set of codes, which immediately invalidates all of your old unused codes. Close the session when you are done.</li>
+<li><strong>Your account stays incomplete until you acknowledge this.</strong> Until you tick the acknowledgement checkbox, your account is in a pending state and you cannot sign in normally. Acknowledge only after you have actually stored the codes.</li>
+</ol>
+<p>These six points are the disclosure you are acknowledging during registration. If anything in them is unclear, stop and ask support before you continue.</p>
+<h2>7. Cookies and local storage</h2>
+<p>Synthwire uses a single first-party cookie, <code>sw_session</code>, which holds an opaque session identifier. It is HttpOnly, SameSite=Lax, Secure in production, scoped to the site, and rolls forward for up to 30 days of inactivity. We also keep short-lived server-side session state for WebAuthn challenges (ten minutes) and recovery sessions (ten minutes). Theme and display preferences may be stored in your browser&#39;s local storage on your own device; that data does not leave your device.</p>
+<p>We do not set advertising cookies, analytics cookies, or third-party cookies, and we do not use fingerprinting scripts. Because the only cookie is strictly necessary for authentication, no consent banner is required for it under the ePrivacy rules as we read them; if your jurisdiction disagrees, we will add a notice rather than a tracker. You can clear the cookie at any time, which signs you out.</p>
+<h2>8. Hosting, processors, and international transfers</h2>
+<p>We use a small number of service providers, each bound by a data processing agreement:</p>
+<ul>
+<li><strong>Cloud hosting and database</strong> for synthwire.opzay.com and our API, located in the United States.</li>
+<li><strong>Discord</strong> for optional role assignment, only if you connect Discord.</li>
+<li><strong>A transactional infrastructure provider</strong> for security, logging, and delivery of the site.</li>
+</ul>
+<p>Where personal data is transferred from the European Economic Area, the United Kingdom, or Switzerland to the United States, we rely on a recognised transfer mechanism: the EU–US Data Privacy Framework (and its UK Extension and the Swiss–US framework) where the receiving organisation is certified, and otherwise the European Commission&#39;s Standard Contractual Clauses together with the UK Addendum, supported by a transfer risk assessment. We do not transfer data to jurisdictions without a lawful basis, and we do not sell data to anyone.</p>
+<p>We may disclose information if legally required, if necessary to protect rights and safety, or in connection with a merger or acquisition, in which case this policy continues to apply until a successor policy is published.</p>
+<h2>9. Retention</h2>
+<ul>
+<li>Account, passkey, recovery-hash, library, tag, folder, collection, support, and notification records: until you delete your account, then removed immediately by cascading deletion.</li>
+<li>Backups: deleted within 30 days of account deletion.</li>
+<li>Server logs: 30 to 90 days, then deleted.</li>
+<li>Session records: up to 30 days after last activity, deleted on sign-out or expiry.</li>
+<li>WebAuthn challenges and recovery sessions: 10 minutes.</li>
+<li>Discord link: while the link exists; deleted when you disconnect Discord or delete your account.</li>
+<li>Records from the former paid programme (if you subscribed before November 2026) and consent records: for the period required by tax and accounting law — at least three years from the consent date and at least one year after account termination, whichever is longer.</li>
+</ul>
+<h2>10. Your rights and how to exercise them</h2>
+<p>Wherever you live, you can exercise the following from inside your account, authenticated by your passkey:</p>
+<ul>
+<li><strong>Access:</strong> view your account record and your library from inside your account.</li>
+<li><strong>Portability:</strong> export bookmarks, highlights, tags, and history as Markdown, CSV, BibTeX, or Zotero JSON directly from inside your account at any time.</li>
+<li><strong>Erasure:</strong> delete your account, which removes your account and all related records and signs you out. This is irreversible.</li>
+<li><strong>Correction:</strong> change your library content directly.</li>
+<li><strong>Restriction and objection:</strong> contact support to ask us to restrict or stop a particular processing activity.</li>
+<li><strong>Complaint:</strong> complain to your local data protection authority.</li>
+</ul>
+<p>Residents of the EEA and UK have the rights in the GDPR and UK GDPR; California residents have the rights in the CCPA/CPRA, including the right to know, delete, correct, and opt out of sale or sharing (we do neither), and the right not to be discriminated against for exercising those rights. We do not sell or share personal information as those terms are defined in California law.</p>
+<p>We cannot verify your identity beyond control of your passkey or recovery code, so we authenticate every request that way. If you have lost both, we cannot restore access, and we cannot action a data-subject request against an account we cannot authenticate — this is a direct consequence of the zero-identifier design, and it is why Section 6 exists.</p>
+<h2>11. Security</h2>
+<p>We protect the service with HTTPS and HSTS, a strict content security policy, HttpOnly and SameSite session cookies, origin checks, rate limiting on authentication and recovery routes, Argon2id hashing for recovery codes, constant-time comparison of codes, WebAuthn signature-counter validation, least-privilege database access, and encrypted backups. No system is perfectly secure. If we become aware of a breach affecting your data, we will notify affected users and regulators as required by applicable law, and we will publish an in-app notice describing what happened and what to do.</p>
+<h2>12. Children</h2>
+<p>Synthwire is for people aged 13 and over. We do not knowingly collect information from anyone under 13. The age check is optional at registration; if you tell us you are under 13, your registration is refused and the date of birth is discarded. If we learn that an account belongs to someone under 13, we will delete it. Parents and guardians who believe a child has created an account should contact support so we can investigate.</p>
+<h2>13. Public collections</h2>
+<p>Synthwire has no membership badge and no trial chip. Shared collections carry no badge, tier or trial indicator, so nothing about an account&#39;s former plan is published anywhere.</p>
+<p>Collections are private unless you create a read-only share link; recipients can view a shared collection but cannot edit it. A public collection can show the collection name, its items, and your highlights as stored (which may include short quoted text). It never exposes your user handle, your reading history, or your other collections.</p>
+<h2>14. Do-not-track and third-party links</h2>
+<p>We do not respond to browser Do-Not-Track signals because we do not track you across sites; there is nothing to turn off. Content you read or bookmark lives on third-party sites whose privacy practices are their own. Following a link to a newsletter or article is a visit to that publisher, not to us.</p>
+<h2>15. Domain transition: app.opzay.com to synthwire.opzay.com</h2>
+<p>Synthwire&#39;s canonical domain is <strong>synthwire.opzay.com</strong>. The legacy hostname <strong>app.opzay.com</strong> redirects web pages to synthwire.opzay.com while keeping existing catalog endpoints working.</p>
+<p>Passkeys are bound by the browser to the relying-party identifier of the domain where they were created. A passkey registered on an earlier hostname cannot be used on synthwire.opzay.com; your recovery codes remain valid because they are hashes stored against your account, not against the domain.</p>
+<h2>16. No advertising, ever</h2>
+<p>Synthwire has no advertising and no advertising business model, and this is a permanent commitment, not a current setting. There are no ad networks, no sponsored placements, no affiliate links injected into your reading, no data brokers, and no sale of personal information. The Service is free, so every account gets the same pages without advertising. If we ever changed this commitment, it would require a new policy, prominent notice, and your affirmative consent where required — and we have no intention of doing so.</p>
+<h2>17. Changes to this policy</h2>
+<p>We may update this policy as the service evolves or the law changes. When we do, we will update the version and effective date above, publish the new version at this address, and, if the change is material, give prominent in-app notice before it takes effect. If a change requires your consent under applicable law, we will ask for it and record it. Previous versions are available on request for as long as we are required to retain consent records.</p>
+<h2>18. Contact and complaints</h2>
+<p>For privacy questions, data-subject requests, or complaints, use the support channel available from your account (Support, then New request) or the support link on the public site. We will acknowledge and respond within the time required by applicable law. If you are not satisfied, you may complain to your supervisory authority; we will cooperate with any inquiry.</p>
+<p><strong>Data protection enquiries:</strong> through the in-app support channel. <strong>Security reports:</strong> through the same channel, marked Security.</p>
+<hr />
+<p>© 2026 Synthwire. All Rights Reserved.</p>
+<p><strong>Legal documents:</strong> <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></p>
+  </article>
+</main>
+<footer class="legal-foot">
+  <div class="wrap legal-foot__inner">
+    <span>&copy; 2026 Synthwire. Free, family-friendly, no ads, no trackers.</span>
+    <nav aria-label="Legal">
+      <a href="./">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

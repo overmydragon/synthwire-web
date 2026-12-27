@@ -6,7 +6,11 @@ Android app and the web client, plus the single-file marketing site.
 | File | Purpose |
 |---|---|
 | `synthwire.json` | Catalog data: newsletters, categories, and recent issue text (main content, capped). Read by the app with cache-busting. |
-| `index.html` | Single-file landing page in the Soft-future Cobalt design: portal-sky hero, reading shelf, stats, feature cards, edition preview, Windows desktop installer + Android APK downloads and links to the live web app. No paid tiers, no ads. |
+| `index.html` | Single-file landing page in the Soft-future Cobalt design: portal-sky hero, reading shelf, stats, feature cards, edition preview, Windows desktop installer + Android APK downloads and links to the live web app. No paid tiers, no ads. Includes canonical, Open Graph and Twitter card metadata. |
+| `privacy.html`, `terms.html` | Self-contained Cobalt-styled legal pages generated from `C:\dev\synthwire-platform\legal\*.md`, hosted here so legal links stay available independently of the app host. |
+| `404.html` | Branded GitHub Pages custom 404 page (relative-asset base `/synthwire-web/`). |
+| `og-image.jpg` | 1200×630 social share card (78 KB JPEG). |
+| `robots.txt`, `sitemap.xml` | Crawler policy and sitemap for the homepage, Privacy Policy and Terms of Service. |
 | `fonts/` | Self-hosted variable fonts (SIL OFL 1.1): Archivo, Inter, JetBrains Mono, Playfair Display. No third-party font services. |
 | `icons/` + `ICONS.md` | Custom 24px feature icons and their construction rules. |
 | `brand/` + favicons | White signal-orbit diamond glyph on a cobalt gradient tile. |
